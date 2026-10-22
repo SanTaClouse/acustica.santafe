@@ -1,43 +1,28 @@
+import Image from "next/image";
 import Link from "next/link";
+import foto from "@/assets/empresas-band.jpg";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/Container";
 
-const RUBROS = [
-  "Oficinas y coworkings",
-  "Salas de reunión",
-  "Restaurantes y bares",
-  "Auditorios",
-  "Colegios y universidades",
-  "Productoras",
-];
-
-// Puerta de entrada de la home a /empresas.
+// Puerta de entrada de la home a /empresas. Render ilustrativo.
 export function EmpresasBand() {
   return (
     <Container className="pt-(--section)">
-      <div className="grid gap-10 rounded-card bg-surface p-[clamp(28px,5vw,64px)] lg:grid-cols-[1.2fr_1fr] lg:items-end [&>*]:min-w-0">
-        <div>
+      <div className="grid overflow-hidden rounded-card bg-surface lg:grid-cols-2 [&>*]:min-w-0">
+        <Image
+          src={foto}
+          alt="Sala de reuniones con una nube acústica suspendida sobre la mesa"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          placeholder="blur"
+          className="aspect-[4/3] h-full w-full object-cover object-[50%_25%]"
+        />
+        <div className="flex flex-col justify-center p-[clamp(28px,5vw,64px)]">
           <div className="eyebrow">Empresas e instituciones</div>
-          <h2 className="mt-4.5">
-            Proyectos completos, de la medición a la obra.
-          </h2>
+          <h2 className="mt-4.5">¿Un proyecto para tu empresa?</h2>
           <p className="mt-6 lead">
-            Relevamos el espacio, presentamos una propuesta con render 3D,
-            fabricamos a medida, instalamos y verificamos el resultado con una
-            medición final.
+            Oficinas, restaurantes, auditorios y productoras. Nos encargamos de
+            todo, de la medición a la instalación.
           </p>
-        </div>
-        <div>
-          <ul className="flex flex-wrap gap-2">
-            {RUBROS.map((r) => (
-              <li
-                key={r}
-                className="rounded-full border border-line px-3.5 py-1.5 text-sm"
-              >
-                {r}
-              </li>
-            ))}
-          </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/empresas#propuesta" className={buttonClass()}>
               Pedir una propuesta

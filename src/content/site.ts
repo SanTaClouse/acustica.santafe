@@ -34,11 +34,6 @@ export const ESPACIOS_EMPRESA = [
   "Productora o canal de streaming",
   "Otro",
 ] as const;
-export const ETAPAS_OBRA = [
-  "Obra nueva",
-  "Remodelación",
-  "Espacio en uso",
-] as const;
 export const PLAZOS = [
   "Lo antes posible",
   "1 a 3 meses",

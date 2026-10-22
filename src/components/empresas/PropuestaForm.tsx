@@ -2,7 +2,7 @@
 
 import { track } from "@vercel/analytics";
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { ESPACIOS_EMPRESA, ETAPAS_OBRA, PLAZOS } from "@/content/site";
+import { ESPACIOS_EMPRESA, PLAZOS } from "@/content/site";
 import {
   buildPropuestaMessage,
   type PropuestaForm as Form,
@@ -14,12 +14,10 @@ import { controlClass, labelClass } from "@/components/ui/field";
 const VACIO: Form = {
   empresa: "",
   nombre: "",
-  cargo: "",
   email: "",
   ciudad: "",
   espacio: ESPACIOS_EMPRESA[0],
   superficie: "",
-  etapa: "",
   plazo: "",
   nota: "",
 };
@@ -76,14 +74,10 @@ export function PropuestaForm() {
         <input required autoComplete="name" {...field("nombre")} />
       </div>
       <div>
-        {label("cargo", "Cargo (opcional)")}
-        <input autoComplete="organization-title" {...field("cargo")} />
-      </div>
-      <div className="sm:col-span-2">
-        {label("email", "Email (opcional, para enviarte la propuesta)")}
+        {label("email", "Email (opcional)")}
         <input type="email" autoComplete="email" {...field("email")} />
       </div>
-      <div>
+      <div className="sm:col-span-2">
         {label("espacio", "Tipo de espacio")}
         <select {...field("espacio")}>
           {ESPACIOS_EMPRESA.map((t) => (
@@ -92,22 +86,13 @@ export function PropuestaForm() {
         </select>
       </div>
       <div>
-        {label("superficie", "Superficie aproximada en m² (opcional)")}
+        {label("superficie", "Superficie en m² (opcional)")}
         <input
           type="number"
           inputMode="numeric"
           min={1}
           {...field("superficie")}
         />
-      </div>
-      <div>
-        {label("etapa", "Etapa (opcional)")}
-        <select {...field("etapa")}>
-          <option value="">Sin indicar</option>
-          {ETAPAS_OBRA.map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
       </div>
       <div>
         {label("plazo", "Plazo (opcional)")}
@@ -119,10 +104,10 @@ export function PropuestaForm() {
         </select>
       </div>
       <div className="sm:col-span-2">
-        {label("nota", "Contanos el proyecto (opcional)")}
+        {label("nota", "Detalle (opcional)")}
         <textarea
           rows={4}
-          placeholder="Cantidad de ambientes, qué problema notan, si tienen planos…"
+          placeholder="Ambientes, qué problema notan, si hay planos…"
           {...field("nota")}
         />
       </div>
@@ -145,7 +130,7 @@ export function PropuestaForm() {
               .
             </>
           ) : (
-            "Se abre WhatsApp con el pedido ya escrito. Revisalo y envialo."
+            "Se abre WhatsApp con el pedido ya escrito."
           )}
         </p>
       </div>
