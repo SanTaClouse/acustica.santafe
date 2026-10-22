@@ -2,29 +2,34 @@ import {
   INSTAGRAM_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
+  SITE_TITLE,
   SITE_URL,
   WHATSAPP,
 } from "@/content/site";
 import { getCatalog } from "@/content/catalog";
-import { CartDrawer } from "@/components/cart/CartDrawer";
-import { Toast } from "@/components/cart/Toast";
-import { FloatingActions, Footer } from "@/components/layout/Footer";
-import { Nav } from "@/components/layout/Nav";
+import { JsonLd, NEGOCIO_ID, pageMetadata } from "@/content/seo";
 import { About } from "@/components/sections/About";
 import { Faq, PREGUNTAS, StreamingBand } from "@/components/sections/Closing";
 import { Configurator } from "@/components/sections/Configurator";
+import { EmpresasBand } from "@/components/sections/EmpresasBand";
 import { Hero, Promises } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
 import { Products } from "@/components/sections/Products";
 import { Services } from "@/components/sections/Services";
 import { Spaces } from "@/components/sections/Spaces";
 
+export const metadata = pageMetadata({
+  path: "/",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  absoluteTitle: true,
+});
+
 // Datos estructurados para Google: el negocio, el sitio, el catálogo (sin
 // precios: se cotiza por WhatsApp) y las preguntas frecuentes.
-const NEGOCIO = `${SITE_URL}/#negocio`;
+const NEGOCIO = NEGOCIO_ID;
 const { productos, servicios } = getCatalog();
 const jsonLd = {
-  "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "LocalBusiness",
@@ -98,35 +103,18 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <a
-        href="#inicio"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
-      >
-        Saltar al contenido
-      </a>
-      <Nav />
-      <main id="inicio">
-        <Hero />
-        <Promises />
-        <Spaces />
-        <Services />
-        <Process />
-        <About />
-        <Products />
-        <Configurator />
-        <StreamingBand />
-        <Faq />
-      </main>
-      <Footer />
-      <FloatingActions />
-      <CartDrawer />
-      <Toast />
+      <JsonLd data={jsonLd} />
+      <Hero />
+      <Promises />
+      <Spaces />
+      <Services />
+      <EmpresasBand />
+      <Process />
+      <About />
+      <Products />
+      <Configurator />
+      <StreamingBand />
+      <Faq />
     </>
   );
 }

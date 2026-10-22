@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import aula from "@/assets/espacio-aula.jpg";
 import comercio from "@/assets/espacio-comercio.jpg";
@@ -78,6 +79,11 @@ export function Spaces() {
           encuadre="object-[70%_50%]"
           titulo="Comercios y oficinas"
           texto="Restaurantes, locales y salas de reunión: menos ruido y conversaciones que se entienden."
+          pie={
+            <Link href="/empresas" className={cn(tagClass, "underline")}>
+              Proyectos para empresas →
+            </Link>
+          }
         />
         <Celda
           consulta

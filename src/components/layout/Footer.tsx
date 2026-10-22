@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
@@ -11,6 +12,15 @@ import { Container } from "@/components/ui/Container";
 
 const dtClass = "text-xs font-medium tracking-[0.2em] text-muted uppercase";
 
+// Enlaces internos: ayudan a Google a descubrir y relacionar las páginas.
+const MAPA = [
+  ["/empresas", "Proyectos para empresas"],
+  ["/#servicios", "Servicios"],
+  ["/#productos", "Paneles acústicos"],
+  ["/#a-medida", "Diseñá tu panel"],
+  ["/#faq", "Preguntas frecuentes"],
+] as const;
+
 export function Footer() {
   return (
     // Abajo deja lugar para los botones flotantes.
@@ -18,7 +28,7 @@ export function Footer() {
       id="contacto"
       className="mt-(--section) border-t border-line pt-18 pb-28"
     >
-      <Container className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] [&>*]:min-w-0">
+      <Container className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] [&>*]:min-w-0">
         <div>
           <LogoHorizontal className="w-[200px]" />
           <p className="mt-7 text-[clamp(28px,3vw,40px)] leading-[1.15] font-light tracking-[-0.02em]">
@@ -53,6 +63,18 @@ export function Footer() {
             </dd>
           </div>
         </dl>
+        <nav aria-label="Mapa del sitio" className="text-small">
+          <div className={dtClass}>Sitio</div>
+          <ul className="mt-1 grid gap-2">
+            {MAPA.map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="hover:underline">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <dl className="grid gap-4.5 text-small">
           <div>
             <dt className={dtClass}>Web</dt>

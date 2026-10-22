@@ -1,7 +1,9 @@
 # acustica.santafe
 
-Sitio de [acusticasantafe.com](https://acusticasantafe.com): una sola página con catálogo y
-"Mi consulta", que arma un pedido de presupuesto y lo envía por WhatsApp. No hay precios ni pago.
+Sitio de [acusticasantafe.com](https://acusticasantafe.com): la home con catálogo y "Mi consulta",
+que arma un pedido de presupuesto y lo envía por WhatsApp, y `/empresas`, con el pedido de propuesta
+para proyectos grandes. No hay precios ni pago. El plan de SEO y ventas a empresas está en
+[`docs/PLAN-SEO-B2B.md`](docs/PLAN-SEO-B2B.md).
 
 Next.js 16 (App Router, Cache Components) + Tailwind CSS 4. Todo el sitio se prerenderiza en el
 build (`ensureStatic = "navigation"` en el layout): no hay render por request.
@@ -39,14 +41,17 @@ La primera vez que se corren los E2E: `npx playwright install chromium`.
 - **Foto de la hero / "Quiénes somos":** reemplazar `src/assets/hero.jpg` (panorámica 21:9, titular a
   la izquierda), `src/assets/hero-mobile.jpg` (vertical) o `src/assets/nosotros.jpg` con el mismo
   nombre. Si cambia la hero, correr `npm run assets`: la imagen OG usa su lado derecho.
-- Los textos de cada sección están en `src/components/sections/`.
+- Los textos de cada sección están en `src/components/sections/`; los de `/empresas`, en
+  [`src/app/empresas/page.tsx`](src/app/empresas/page.tsx).
+- **Páginas nuevas:** exportar `metadata = pageMetadata({ path, title, description })` de
+  [`src/content/seo.tsx`](src/content/seo.tsx) (canónica y OG propias) y sumarlas a `sitemap.ts`.
 
 ## Estructura
 
 ```
 src/
-  app/          layout (metadata, fuente), página, íconos, OG, manifest, sitemap, robots, estilos
-  content/      products.json + validación (catalog.ts) y constantes del sitio (site.ts)
+  app/          layout (metadata, nav, footer, carrito), home, empresas/, 404, íconos, OG, sitemap…
+  content/      products.json + validación (catalog.ts), constantes (site.ts) y SEO (seo.tsx)
   lib/          lógica pura: carrito, mensaje de WhatsApp, color
   components/   ui/ (base), layout/, sections/, products/, cart/ (store e islas de cliente), brand/
 scripts/        generate-assets.mjs y las fuentes de marca (scripts/source/)
@@ -61,3 +66,5 @@ plan con las decisiones en [`docs/PLAN-IMPLEMENTACION.md`](docs/PLAN-IMPLEMENTAC
 ## Deploy
 
 Vercel, equipo `santaclouses-projects`. Cada push genera un preview; `main` va a producción.
+Analítica: Vercel Web Analytics (activarla en el proyecto). Se registran los eventos `WhatsApp` y
+`Propuesta empresa`; los eventos propios requieren el plan Pro.

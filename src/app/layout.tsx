@@ -6,6 +6,11 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from "@/content/site";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { Toast } from "@/components/cart/Toast";
+import { Analitica } from "@/components/layout/Analitica";
+import { FloatingActions, Footer } from "@/components/layout/Footer";
+import { Nav } from "@/components/layout/Nav";
 import "./globals.css";
 
 // Todo el sitio es estático: el build falla si algo requiere render por request.
@@ -19,7 +24,8 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: SITE_TITLE,
+  // Las páginas internas dan solo su título: "Empresas | Acústica Santa Fe".
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   category: "Acondicionamiento acústico",
@@ -36,7 +42,6 @@ export const metadata: Metadata = {
     "Santa Fe",
     "Argentina",
   ],
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
@@ -46,7 +51,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "es_AR",
-    url: "/",
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -69,7 +73,21 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-AR" className={manrope.variable}>
-      <body>{children}</body>
+      <body>
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+        >
+          Saltar al contenido
+        </a>
+        <Nav />
+        <main id="contenido">{children}</main>
+        <Footer />
+        <FloatingActions />
+        <CartDrawer />
+        <Toast />
+        <Analitica />
+      </body>
     </html>
   );
 }

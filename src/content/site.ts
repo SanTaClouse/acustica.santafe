@@ -24,5 +24,27 @@ export const TIPOS_DE_ESPACIO = [
   "Otro",
 ] as const;
 
+// Formulario de /empresas.
+export const ESPACIOS_EMPRESA = [
+  "Oficinas y coworking",
+  "Salas de reunión y videoconferencia",
+  "Restaurante, bar o café",
+  "Auditorio o sala de conferencias",
+  "Colegio, universidad o instituto",
+  "Productora o canal de streaming",
+  "Otro",
+] as const;
+export const ETAPAS_OBRA = [
+  "Obra nueva",
+  "Remodelación",
+  "Espacio en uso",
+] as const;
+export const PLAZOS = [
+  "Lo antes posible",
+  "1 a 3 meses",
+  "3 a 6 meses",
+  "A definir",
+] as const;
+
 // Tela que muestran las tarjetas al cargar (debe existir en products.json).
 export const TELA_POR_DEFECTO = "grafito";
