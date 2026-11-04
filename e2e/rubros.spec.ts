@@ -24,6 +24,13 @@ const RUBROS = [
     espacio: "Home studio",
     boton: "Consultar por mi home studio",
   },
+  {
+    path: "/iglesias",
+    titulo: "Acústica para iglesias y templos | Acústica Santa Fe",
+    tarjeta: /Iglesias y templos/,
+    espacio: "Iglesia o templo",
+    boton: "Consultar por mi iglesia",
+  },
 ];
 
 for (const r of RUBROS) {

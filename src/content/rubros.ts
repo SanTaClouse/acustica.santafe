@@ -1,8 +1,9 @@
 import type { StaticImageData } from "next/image";
 import estudio from "@/assets/espacio-estudio.jpg";
 import homeStudio from "@/assets/home-studio.jpg";
+import medicion from "@/assets/servicio-asesoramiento.jpg";
 import streaming from "@/assets/streaming-band.jpg";
-import type { Pregunta } from "@/components/sections/Closing";
+import { NO_AISLAN, type Pregunta } from "@/components/sections/Closing";
 import type { TIPOS_DE_ESPACIO } from "./site";
 
 // Una página por rubro (/empresas tiene la suya, con formulario). Cada público
@@ -31,9 +32,6 @@ export type Rubro = {
     item: { id: string; nombre: string; detalle: string };
   };
 };
-
-const NO_AISLAN =
-  "No. Los paneles acondicionan: mejoran cómo suena el espacio por dentro (eco, reverberación, graves). Aislar evita que el sonido entre o salga, y requiere obra en paredes, puertas y ventanas. Si hace falta, te lo decimos antes de que compres nada.";
 
 export const RUBROS = {
   estudios: {
@@ -110,17 +108,25 @@ export const RUBROS = {
     medicion: true,
     preguntas: [
       [
-        "¿Miden antes de recomendar paneles?",
-        "Sí, es lo que recomendamos. Con la medición sabemos cuántas piezas necesitás y dónde van, y evitás comprar de más o en el lugar equivocado.",
+        "¿Miden antes de recomendar el tratamiento?",
+        "Sí, y es lo que recomendamos. Medimos tiempos de reverberación, modos y ruido de fondo en la posición de escucha y en la de toma. Con eso definimos qué piezas van, cuántas y dónde, y al final volvemos a medir para comparar el antes y el después.",
       ],
-      ["¿Los paneles aíslan el sonido?", NO_AISLAN],
       [
         "¿Qué espesor necesito?",
-        "Depende de las frecuencias que haya que controlar. Un panel más grueso absorbe más graves, y para los modos más bajos van trampas de esquina. Lo definimos con la medición.",
+        "Depende de hasta qué frecuencia haya que controlar. Un panel fino trabaja sobre medios y agudos; cuanto más grueso y más separado de la pared, más graves absorbe. Para los modos más bajos van trampas de graves en las esquinas. Lo definimos con la medición.",
+      ],
+      [
+        "¿Conviene absorber o difundir?",
+        "Las dos cosas, cada una en su lugar. En el control room se absorben las primeras reflexiones y los graves, y la pared trasera se difunde para que la sala no quede muerta. En la sala de toma, la proporción depende de lo que grabás: una batería y una voz no piden lo mismo.",
       ],
       [
         "¿Trabajan sobre un estudio ya armado?",
-        "Sí. Medimos cómo está hoy, conservamos lo que funciona y corregimos lo que falta.",
+        "Sí. Medimos cómo está hoy, conservamos lo que funciona y corregimos lo que falta, sin rehacer lo que no hace falta.",
+      ],
+      ["¿Los paneles aíslan el sonido?", NO_AISLAN],
+      [
+        "¿Trabajan con estudios fuera de Santa Fe?",
+        "Sí. Los productos se envían a todo el país; la medición y la instalación son presenciales y se coordinan según la ciudad y la escala del proyecto.",
       ],
     ],
     cta: {
@@ -209,11 +215,19 @@ export const RUBROS = {
     preguntas: [
       [
         "¿Alcanza con un kit o necesito un proyecto?",
-        "Para un set de una o dos personas en una sala chica, un kit suele alcanzar. Para una productora con varios sets, cámaras o público, conviene el proyecto con diagnóstico.",
+        "Para un set de una o dos personas en una sala chica, un kit suele alcanzar. Para una productora con varios sets, cámaras o público, conviene el proyecto con diagnóstico: evita tratar de más en un lugar y de menos en otro.",
       ],
       [
-        "¿Puedo elegir los colores?",
-        "Sí. Fabricamos en varios colores de tela y combinamos piezas para armar el fondo. Si tu marca tiene un color propio, consultanos.",
+        "¿Dónde van los paneles?",
+        "Primero, en la pared detrás de quien habla: es la que el micrófono tiene enfrente y la que sale en cámara. Después, en el techo sobre la mesa y en las paredes laterales, sobre todo si hay vidrio o superficies lisas.",
+      ],
+      [
+        "¿Puedo usar los colores de mi marca?",
+        "Sí. Fabricamos en varios colores de tela y combinamos formas y piezas para armar el fondo. Si tu marca tiene un color propio, consultanos y buscamos el más cercano. En un proyecto, antes de fabricar ves un render de cómo queda el set.",
+      ],
+      [
+        "¿Hay que frenar la producción para instalar?",
+        "No. Fabricamos con las medidas ya tomadas y coordinamos la instalación en fechas acordadas con vos, para no cortar la grilla.",
       ],
       ["¿Los paneles aíslan el ruido de afuera?", NO_AISLAN],
       [
@@ -309,14 +323,25 @@ export const RUBROS = {
     preguntas: [
       [
         "¿Cuántos paneles necesito?",
-        "Depende de las medidas de la habitación y de lo que hagas en ella. Como punto de partida, el Kit Home Studio cubre los puntos de primera reflexión y las esquinas de una habitación chica. Para ajustarlo, contanos tu caso.",
+        "Depende de las medidas de la habitación y de lo que hagas en ella. Para una habitación chica, el Kit Home Studio es un buen punto de partida: cubre las primeras reflexiones y las esquinas. Mandanos las medidas y una foto y te decimos si te alcanza o qué sumarías.",
+      ],
+      [
+        "¿Dónde van los paneles?",
+        "Primero, en los puntos de primera reflexión: las paredes laterales entre vos y los monitores, a la altura de los oídos, y el techo sobre el escritorio. Después, la pared detrás de los monitores y las esquinas, con trampas de graves. Si grabás voces, sumá paneles detrás tuyo y a los costados.",
       ],
       [
         "¿La espuma no hace lo mismo?",
-        "La espuma fina absorbe agudos pero casi no controla medios ni graves, y la sala queda opaca. Nuestros paneles son de lana de roca con bastidor de madera y trabajan en un rango más amplio.",
+        "No. La espuma fina absorbe agudos, pero casi no controla medios ni graves: la sala queda opaca y los graves siguen retumbando. Nuestros paneles son de lana de roca de alta densidad con marco de madera, y trabajan en un rango de frecuencias más amplio.",
       ],
-      ["¿Los paneles aíslan del vecino?", NO_AISLAN],
-      ["¿Envían a todo el país?", "Sí. Coordinamos el envío según tu ciudad."],
+      ["¿Los paneles evitan que me escuche el vecino?", NO_AISLAN],
+      [
+        "¿Me pueden asesorar sin venir a mi casa?",
+        "Sí. Con las medidas, una foto de la habitación y lo que hacés en ella, te recomendamos qué piezas van y dónde. Si querés más precisión, sumá la medición acústica presencial.",
+      ],
+      [
+        "¿Envían a todo el país?",
+        "Sí. Los fabricamos en Santa Fe y te cotizamos el envío a tu ciudad junto con los paneles.",
+      ],
     ],
     cta: {
       titulo: "¿Armamos tu home studio?",
@@ -327,6 +352,113 @@ export const RUBROS = {
         id: "home-studio",
         nombre: "Tratamiento para home studio",
         detalle: "Consulta para home studio",
+      },
+    },
+  },
+
+  // Sin el bloque del RT60: su ejemplo (1,4 → 0,4 s) es de una sala chica y
+  // un templo apunta a otro valor. Falta una foto de un templo real.
+  iglesias: {
+    path: "/iglesias",
+    nombre: "Iglesias",
+    espacio: "Iglesia o templo",
+    seo: {
+      title: "Acústica para iglesias y templos",
+      description:
+        "Que la palabra se entienda en todo el templo y la alabanza no se vuelva ruido. Medición, paneles y nubes de fabricación propia, instalados sin cortar las reuniones.",
+    },
+    eyebrow: "Iglesias y templos",
+    titulo: "Que la palabra se entienda en todo el templo.",
+    bajada:
+      "Un mensaje claro desde la primera fila hasta la última, y una alabanza que suena a música y no a eco. Medimos el templo y proponemos un tratamiento que respeta el lugar.",
+    foto: {
+      src: medicion,
+      alt: "Medición acústica con micrófono de medición y análisis en notebook",
+    },
+    problemas: [
+      {
+        titulo: "La prédica no se entiende en el fondo",
+        texto:
+          "En un salón grande el sonido rebota y las palabras se pisan. Subir el volumen no lo arregla, lo empeora. Bajar la reverberación, sí.",
+      },
+      {
+        titulo: "La alabanza se vuelve una masa de sonido",
+        texto:
+          "Con banda, batería y voces, el eco junta todo y no se distingue nada. Tratamos las superficies que más rebotan para que cada instrumento y cada voz se escuchen.",
+      },
+      {
+        titulo: "Paredes, techo y piso duros",
+        texto:
+          "Hormigón, vidrio y cerámica reflejan casi todo el sonido. Con paneles en las paredes y nubes o baffles en el techo, el templo deja de retumbar.",
+      },
+      {
+        titulo: "Que acompañe la estética del lugar",
+        texto:
+          "Elegimos colores, formas y ubicación para que el tratamiento se integre al templo, sin tapar lo que tiene que verse.",
+      },
+    ],
+    productos: {
+      titulo: "Lo que usamos en un templo.",
+      lead: "Fabricación propia, en la medida y el color del lugar. Sumalos a tu consulta y te pasamos el presupuesto.",
+      ids: ["panel-absorbente", "nube-techo", "baffle-colgante", "difusor"],
+    },
+    pasos: {
+      titulo: "Sin cortar las reuniones.",
+      lista: [
+        [
+          "Medimos el templo",
+          "La reverberación en distintos puntos del salón, desde el frente hasta el fondo.",
+        ],
+        [
+          "Propuesta y render",
+          "Cantidades, ubicación y un render 3D para que lo vea quien decide, antes de fabricar.",
+        ],
+        [
+          "Fabricación e instalación",
+          "Paneles a medida, instalados en días y horarios sin actividad. Si hace falta, por etapas.",
+        ],
+        [
+          "Medición final",
+          "Medimos de nuevo y te entregamos el antes y después.",
+        ],
+      ],
+    },
+    preguntas: [
+      [
+        "¿Por qué no se entiende la palabra si el sonido está fuerte?",
+        "Porque el problema no es el volumen, es el eco. En un salón grande, cada sílaba sigue sonando cuando llega la siguiente y se pisan. Subir el volumen suma más rebote; bajar la reverberación es lo que hace que se entienda.",
+      ],
+      [
+        "¿Con un buen equipo de sonido no alcanza?",
+        "Ayuda, pero no resuelve la sala. El mejor equipo en un templo con mucha reverberación sigue sonando confuso. Primero se trata el espacio y después se ajusta el sonido.",
+      ],
+      [
+        "¿El templo va a quedar sin vida para la música?",
+        "No. El objetivo no es apagar el sonido sino controlarlo: que la palabra se entienda y que la banda y el canto de la congregación conserven cuerpo. Por eso medimos y fijamos un objetivo antes de proponer.",
+      ],
+      [
+        "¿Se puede hacer por etapas?",
+        "Sí. Empezamos por las superficies que más mejoran el sonido y dejamos planificado el resto, para avanzar a medida que la comunidad lo permita.",
+      ],
+      [
+        "¿Hay que cerrar el templo para instalar?",
+        "No. Coordinamos la instalación en días y horarios sin reuniones.",
+      ],
+      ["¿Los paneles evitan que el sonido moleste a los vecinos?", NO_AISLAN],
+      [
+        "¿Trabajan con iglesias fuera de Santa Fe?",
+        "Sí. La medición y la instalación son presenciales y se coordinan según la ciudad y el tamaño del templo. Los paneles se envían a todo el país.",
+      ],
+    ],
+    cta: {
+      titulo: "¿Querés que se escuche mejor en tu iglesia?",
+      texto:
+        "Contanos el tamaño del templo, cuántas personas se reúnen y si hay banda. Te respondemos por WhatsApp con los próximos pasos.",
+      boton: "Consultar por mi iglesia",
+      item: {
+        id: "iglesia",
+        nombre: "Proyecto acústico para iglesia",
+        detalle: "Consulta para iglesia o templo",
       },
     },
   },

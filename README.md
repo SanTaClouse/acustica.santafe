@@ -2,7 +2,7 @@
 
 Sitio de [acusticasantafe.com](https://acusticasantafe.com): la home con catálogo y "Mi consulta",
 que arma un pedido de presupuesto y lo envía por WhatsApp; una página por rubro
-(`/estudios-de-grabacion`, `/salas-de-streaming`, `/home-studio`) y `/empresas`, con el pedido de
+(`/estudios-de-grabacion`, `/salas-de-streaming`, `/home-studio`, `/iglesias`) y `/empresas`, con el pedido de
 propuesta para proyectos grandes. **La web no muestra precios** (un test E2E lo verifica) ni cobra.
 El plan de SEO y ventas a empresas está en [`docs/PLAN-SEO-B2B.md`](docs/PLAN-SEO-B2B.md).
 

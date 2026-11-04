@@ -30,7 +30,8 @@ description, schema `LocalBusiness`, sitemap con imágenes, OG). Los límites er
 
 - ✅ (rama `web-rubros`, nov. 2026) Una página por público, con tono propio: `/estudios-de-grabacion`
   (técnico, medición y RT60), `/salas-de-streaming` (voz y estética en cámara) y `/home-studio`
-  (qué comprar y dónde va). Contenido en `src/content/rubros.ts`, schema `Service` +
+  (qué comprar y dónde va), y `/iglesias` (que la palabra se entienda, por etapas y sin cortar
+  las reuniones; falta una foto de un templo real). Contenido en `src/content/rubros.ts`, schema `Service` +
   `BreadcrumbList` + `FAQPage`, productos recomendados y CTA que abre la consulta con el tipo de
   espacio. La home quedó como puerta: hero → productos → espacios → servicios → nosotros → FAQ.
   Se sacó el cotizador con precios: la web no muestra ningún precio.

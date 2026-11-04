@@ -19,6 +19,7 @@ const MAPA = [
   [RUBROS.estudios.path, "Estudios de grabación"],
   [RUBROS.streaming.path, "Salas de streaming"],
   [RUBROS.homeStudio.path, "Home studio"],
+  [RUBROS.iglesias.path, "Iglesias y templos"],
   ["/empresas", "Empresas e instituciones"],
   ["/#servicios", "Servicios"],
   ["/#faq", "Preguntas frecuentes"],

@@ -5,14 +5,15 @@ import { CartButton } from "@/components/cart/CartButton";
 import { Container } from "@/components/ui/Container";
 
 // Rutas absolutas ("/#seccion") para que funcionen desde cualquier página.
+// No entran más de 7 en 981 px; el contacto queda en el botón de WhatsApp y el pie.
 const LINKS = [
   ["/#productos", "Productos"],
   [RUBROS.estudios.path, "Estudios"],
   [RUBROS.streaming.path, "Streaming"],
   [RUBROS.homeStudio.path, "Home studio"],
+  [RUBROS.iglesias.path, "Iglesias"],
   ["/empresas", "Empresas"],
   ["/#nosotros", "Nosotros"],
-  ["#contacto", "Contacto"],
 ] as const;
 
 export function Nav() {

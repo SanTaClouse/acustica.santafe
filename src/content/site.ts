@@ -20,6 +20,7 @@ export const TIPOS_DE_ESPACIO = [
   "Estudio de grabación",
   "Home studio",
   "Sala de ensayo",
+  "Iglesia o templo",
   "Comercio u oficina",
   "Otro",
 ] as const;
