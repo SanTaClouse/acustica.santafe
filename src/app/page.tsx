@@ -9,11 +9,8 @@ import {
 import { getCatalog } from "@/content/catalog";
 import { JsonLd, NEGOCIO_ID, pageMetadata } from "@/content/seo";
 import { About } from "@/components/sections/About";
-import { Faq, PREGUNTAS, StreamingBand } from "@/components/sections/Closing";
-import { Configurator } from "@/components/sections/Configurator";
-import { EmpresasBand } from "@/components/sections/EmpresasBand";
-import { Hero, Promises } from "@/components/sections/Hero";
-import { Process } from "@/components/sections/Process";
+import { Faq, PREGUNTAS } from "@/components/sections/Closing";
+import { Hero } from "@/components/sections/Hero";
 import { Products } from "@/components/sections/Products";
 import { Services } from "@/components/sections/Services";
 import { Spaces } from "@/components/sections/Spaces";
@@ -104,16 +101,12 @@ export default function Home() {
   return (
     <>
       <JsonLd data={jsonLd} />
+      {/* Productos primero; el detalle de cada rubro vive en su página. */}
       <Hero />
-      <Promises />
+      <Products />
       <Spaces />
       <Services />
-      <EmpresasBand />
-      <Process />
       <About />
-      <Products />
-      <Configurator />
-      <StreamingBand />
       <Faq />
     </>
   );

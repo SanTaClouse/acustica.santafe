@@ -19,9 +19,10 @@ for (const colorScheme of ["light", "dark"] as const) {
     page,
   }) => {
     await page.emulateMedia({ colorScheme });
-    await page.goto("/");
+    await page.goto("/salas-de-streaming");
     await page
       .getByRole("button", { name: "Consultar por una sala de streaming" })
+      .first()
       .click();
     const dialog = page.getByRole("dialog", { name: "Mi consulta" });
     await expect(dialog).toBeVisible();

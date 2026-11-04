@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import data from "./products.json";
-import { TELA_POR_DEFECTO } from "./site";
+import { TELA_MIX, TELA_POR_DEFECTO } from "./site";
 
 // El catálogo se valida al importarse: si products.json tiene un error,
 // falla el build (y el preview) en lugar de romper la página en producción.
@@ -37,42 +37,14 @@ const productoSchema = z.object({
   medidas: z.array(texto).min(1),
   espesores: z.array(texto),
   tela: z.boolean(),
+  // Tela que se ve en la foto ("mix" si combina colores): la tarjeta arranca
+  // con esa elegida, así la pastilla coincide con lo que muestra la foto.
+  telaFoto: id.optional(),
+  // Packs y kits: suma la opción «Mix a elección».
+  mix: z.boolean().optional(),
   fabricado: z.boolean(),
   imagen: z.union([texto, z.record(id, texto)]).optional(),
 });
-
-const precio = z.number().int().nonnegative();
-
-// Tarifas del cotizador «Diseñá tu panel» (copia de la pestaña del Sheet).
-const cotizadorSchema = z
-  .object({
-    _nota: z.string().optional(),
-    espesores: z
-      .array(
-        z.object({
-          nombre: texto,
-          precioM2: precio,
-          porDefecto: z.boolean().optional(),
-        }),
-      )
-      .min(1),
-    formas: z
-      .array(
-        z.object({
-          id: z.enum(["rect", "hex", "tri"]),
-          nombre: texto,
-          recargo: precio,
-        }),
-      )
-      .min(1),
-    kitTecho: precio.nullable(),
-    recargoTelaPedido: z.number().min(0).max(1),
-    medidaMin: z.number().int().positive(),
-    medidaMax: z.number().int().positive(),
-  })
-  .refine((c) => c.medidaMin < c.medidaMax, {
-    message: "cotizador: la medida mínima debe ser menor que la máxima",
-  });
 
 const servicioSchema = z.object({
   id,
@@ -89,7 +61,6 @@ const catalogSchema = z
     telas: z.array(telaSchema).min(1),
     categorias: z.array(z.object({ id, nombre: texto })).min(1),
     productos: z.array(productoSchema).min(1),
-    cotizador: cotizadorSchema,
     servicios: z.array(servicioSchema),
   })
   .superRefine((c, ctx) => {
@@ -111,7 +82,29 @@ const catalogSchema = z
 
     const categorias = new Set(c.categorias.map((x) => x.id));
     const telas = new Set(c.telas.map((x) => x.id));
+    if (telas.has(TELA_MIX.id)) {
+      ctx.addIssue({
+        code: "custom",
+        message: `telas: el id "${TELA_MIX.id}" está reservado para «${TELA_MIX.nombre}» (usar "mix": true en el producto)`,
+      });
+    }
     for (const p of c.productos) {
+      const telasDelProducto = p.mix ? new Set([...telas, TELA_MIX.id]) : telas;
+      if (!p.tela && (p.mix || p.telaFoto)) {
+        ctx.addIssue({
+          code: "custom",
+          message: `producto "${p.id}": "mix" y "telaFoto" requieren "tela": true`,
+        });
+      }
+      if (p.telaFoto && !telasDelProducto.has(p.telaFoto)) {
+        ctx.addIssue({
+          code: "custom",
+          message:
+            p.telaFoto === TELA_MIX.id
+              ? `producto "${p.id}": "telaFoto": "mix" requiere "mix": true`
+              : `producto "${p.id}": "telaFoto" es una tela inexistente "${p.telaFoto}"`,
+        });
+      }
       if (!categorias.has(p.categoria)) {
         ctx.addIssue({
           code: "custom",
@@ -126,7 +119,7 @@ const catalogSchema = z
       }
       if (p.imagen && typeof p.imagen === "object") {
         for (const tela of Object.keys(p.imagen)) {
-          if (!telas.has(tela)) {
+          if (!telasDelProducto.has(tela)) {
             ctx.addIssue({
               code: "custom",
               message: `producto "${p.id}": imagen para una tela inexistente "${tela}"`,
@@ -142,7 +135,6 @@ export type Tela = Catalog["telas"][number];
 export type Categoria = Catalog["categorias"][number];
 export type Producto = Catalog["productos"][number];
 export type Servicio = Catalog["servicios"][number];
-export type Cotizador = Catalog["cotizador"];
 
 const resultado = catalogSchema.safeParse(data);
 if (!resultado.success) {

@@ -1,5 +1,5 @@
 {
-  "_nota": "Catálogo de la web. La lista completa, con costos y precios para completar, está en el Google Sheet «Acústica Santa Fe · Catálogo de productos». No se publican precios: el carrito arma un pedido de presupuesto por WhatsApp. Fotos: \"imagen\" con la ruta del archivo en public/ (ej.: \"/productos/panel.jpg\") o un objeto por id de tela; la tarjeta muestra la foto en lugar de la ilustración.",
+  "_nota": "Catálogo de la web. La lista completa, con costos y precios para completar, está en el Google Sheet «Acústica Santa Fe · Catálogo de productos». No se publican precios: el carrito arma un pedido de presupuesto por WhatsApp. Fotos: \"imagen\" con la ruta del archivo en public/ (ej.: \"/productos/panel.jpg\") o un objeto por id de tela; la tarjeta muestra la foto en lugar de la ilustración. \"telaFoto\": el color de tela que se ve en la foto (o \"mix\"); la tarjeta arranca con ese elegido. \"mix\": true suma la opción «Mix a elección» (packs y kits).",
   "telas": [
     {
       "id": "negro",
@@ -79,6 +79,7 @@
       "medidas": ["120 × 60 cm", "60 × 60 cm", "120 × 90 cm", "150 × 60 cm"],
       "espesores": ["50 mm", "100 mm"],
       "tela": true,
+      "telaFoto": "grafito",
       "imagen": "/productos/panel-absorbente.jpg"
     },
     {
@@ -92,6 +93,7 @@
       "medidas": ["120 × 60 cm", "60 × 60 cm"],
       "espesores": ["25 mm"],
       "tela": true,
+      "telaFoto": "gris",
       "imagen": "/productos/panel-slim.jpg"
     },
     {
@@ -105,6 +107,8 @@
       "medidas": ["Lado 30 cm · pack × 6", "Lado 50 cm · pack × 6"],
       "espesores": ["50 mm"],
       "tela": true,
+      "telaFoto": "mix",
+      "mix": true,
       "imagen": "/productos/panel-hexagonal.jpg"
     },
     {
@@ -118,6 +122,8 @@
       "medidas": ["Lado 50 cm · pack × 6"],
       "espesores": ["50 mm"],
       "tela": true,
+      "telaFoto": "mix",
+      "mix": true,
       "imagen": "/productos/panel-triangular.jpg"
     },
     {
@@ -157,6 +163,7 @@
       "medidas": ["120 × 60 cm", "120 × 120 cm"],
       "espesores": ["100 mm"],
       "tela": true,
+      "telaFoto": "grafito",
       "imagen": "/productos/nube-techo.jpg"
     },
     {
@@ -170,6 +177,7 @@
       "medidas": ["120 × 40 cm", "120 × 60 cm"],
       "espesores": ["50 mm"],
       "tela": true,
+      "telaFoto": "arena",
       "imagen": "/productos/baffle-colgante.jpg"
     },
     {
@@ -183,6 +191,7 @@
       "medidas": ["Cateto 50 cm · alto 60 cm", "Cateto 50 cm · alto 120 cm"],
       "espesores": [],
       "tela": true,
+      "telaFoto": "negro",
       "imagen": "/productos/trampa-graves.jpg"
     },
     {
@@ -209,6 +218,7 @@
       "medidas": ["200 × 100 cm"],
       "espesores": ["100 mm"],
       "tela": true,
+      "telaFoto": "grafito",
       "imagen": "/productos/panel-movil.jpg"
     },
     {
@@ -222,6 +232,7 @@
       "medidas": ["120 × 50 cm", "140 × 50 cm"],
       "espesores": ["30 mm"],
       "tela": true,
+      "telaFoto": "gris",
       "imagen": "/productos/separador-escritorio.jpg"
     },
     {
@@ -235,6 +246,8 @@
       "medidas": ["6 paneles + 4 trampas"],
       "espesores": [],
       "tela": true,
+      "telaFoto": "grafito",
+      "mix": true,
       "imagen": "/productos/kit-home-studio.jpg"
     },
     {
@@ -248,6 +261,8 @@
       "medidas": ["4 paneles + 1 nube"],
       "espesores": [],
       "tela": true,
+      "telaFoto": "mix",
+      "mix": true,
       "imagen": "/productos/kit-streaming.jpg"
     },
     {
@@ -261,6 +276,8 @@
       "medidas": ["4 paneles + 6 hexagonales"],
       "espesores": [],
       "tela": true,
+      "telaFoto": "petroleo",
+      "mix": true,
       "imagen": "/productos/kit-podcast.jpg"
     },
     {
@@ -274,48 +291,11 @@
       "medidas": ["2 paneles Slim"],
       "espesores": [],
       "tela": true,
+      "telaFoto": "gris",
+      "mix": true,
       "imagen": "/productos/kit-home-office.jpg"
     }
   ],
-  "cotizador": {
-    "_nota": "Tarifas del cotizador «Diseñá tu panel». Copia de la pestaña «Tarifas cotizador» del Sheet: si cambian allá, actualizarlas acá. kitTecho: precio del kit de suspensión por panel (0 = incluido; null = «a confirmar»). recargoTelaPedido es una fracción (0.1 = 10 %).",
-    "espesores": [
-      {
-        "nombre": "25 mm",
-        "precioM2": 50000
-      },
-      {
-        "nombre": "50 mm",
-        "precioM2": 120000,
-        "porDefecto": true
-      },
-      {
-        "nombre": "100 mm",
-        "precioM2": 160000
-      }
-    ],
-    "formas": [
-      {
-        "id": "rect",
-        "nombre": "Rectangular",
-        "recargo": 0
-      },
-      {
-        "id": "hex",
-        "nombre": "Hexagonal",
-        "recargo": 15000
-      },
-      {
-        "id": "tri",
-        "nombre": "Triangular",
-        "recargo": 15000
-      }
-    ],
-    "kitTecho": 0,
-    "recargoTelaPedido": 0,
-    "medidaMin": 40,
-    "medidaMax": 300
-  },
   "servicios": [
     {
       "id": "asesoramiento",

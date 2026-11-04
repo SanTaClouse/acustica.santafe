@@ -78,6 +78,32 @@
   color-scheme: dark;
 }
 
+/* Bloques que quedan claros en los dos temas: las fotos de producto tienen
+   fondo claro y sobre el tema oscuro parecían recortadas. Repite los valores
+   claros de @theme. */
+@utility tema-claro {
+  --color-bg: #ffffff;
+  --color-surface: #f4f4f2;
+  --color-line: #e4e4e0;
+  --color-muted: #6d7073;
+  --color-fg: #1d1f21;
+  --color-accent: #3f5e78;
+  --color-accent-soft: #e3eaf0;
+  --color-on-accent: #ffffff;
+  color-scheme: light;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+/* En oscuro el bloque es una banda blanca: suma aire abajo, dentro del blanco. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tema-claro {
+    padding-bottom: var(--section);
+  }
+}
+:root[data-theme="dark"] .tema-claro {
+  padding-bottom: var(--section);
+}
+
 @layer base {
   body {
     background: var(--color-bg);

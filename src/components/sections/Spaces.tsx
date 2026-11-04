@@ -1,109 +1,96 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import aula from "@/assets/espacio-aula.jpg";
 import comercio from "@/assets/espacio-comercio.jpg";
 import estudio from "@/assets/espacio-estudio.jpg";
 import streaming from "@/assets/espacio-streaming.jpg";
+import homeStudio from "@/assets/home-studio.jpg";
+import { RUBROS } from "@/content/rubros";
 import { WA_DIRECT_URL } from "@/lib/whatsapp";
-import { cn } from "@/lib/cn";
 import { Section, SectionHead } from "@/components/ui/Section";
 
-// Las imágenes son renders ilustrativos, no obras de clientes.
-function Celda({
-  foto,
-  alt,
-  encuadre,
-  titulo,
-  texto,
-  pie,
-  consulta,
-}: {
+// La puerta de la home a cada página por rubro. Renders ilustrativos.
+const ESPACIOS: {
+  href: string;
+  titulo: string;
+  texto: string;
   foto: StaticImageData;
   alt: string;
   encuadre: string;
-  titulo: string;
-  texto: string;
-  pie?: ReactNode;
-  consulta?: boolean;
-}) {
-  return (
-    <div
-      className={cn("flex min-w-0 flex-col", consulta ? "bg-surface" : "bg-bg")}
-    >
-      <Image
-        src={foto}
-        alt={alt}
-        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-        placeholder="blur"
-        className={cn("aspect-[4/3] w-full object-cover", encuadre)}
-      />
-      <div className="flex flex-1 flex-col gap-4 px-7 pt-7 pb-8">
-        <h3>{titulo}</h3>
-        <p className="text-small text-muted">{texto}</p>
-        {pie}
-      </div>
-    </div>
-  );
-}
-
-const tagClass = "mt-auto text-[13px] font-medium text-accent";
+}[] = [
+  {
+    href: RUBROS.estudios.path,
+    titulo: "Estudios de grabación",
+    texto: "Control rooms y salas de toma con una respuesta medida.",
+    foto: estudio,
+    alt: "Control room con paneles grafito detrás de los monitores, nube acústica en el techo y trampas de graves en las esquinas",
+    encuadre: "object-[50%_50%]",
+  },
+  {
+    href: RUBROS.streaming.path,
+    titulo: "Salas de streaming",
+    texto: "Voz limpia en el micrófono y un set que se ve bien en cámara.",
+    foto: streaming,
+    alt: "Sala de streaming con paneles petróleo y arena detrás del escritorio, vista desde atrás de la cámara",
+    encuadre: "object-[40%_50%]",
+  },
+  {
+    href: RUBROS.homeStudio.path,
+    titulo: "Home studio",
+    texto: "Kits y paneles para grabar y mezclar en casa.",
+    foto: homeStudio,
+    alt: "Home studio con tres paneles acústicos grafito detrás de los monitores",
+    encuadre: "object-[50%_40%]",
+  },
+  {
+    href: "/empresas",
+    titulo: "Empresas y comercios",
+    texto: "Oficinas, restaurantes y auditorios, de la medición a la obra.",
+    foto: comercio,
+    alt: "Restaurante con paneles acústicos beige para reducir el ruido",
+    encuadre: "object-[70%_50%]",
+  },
+];
 
 export function Spaces() {
   return (
     <Section id="espacios">
       <SectionHead
-        eyebrow="Qué abarcamos"
-        title="Soluciones para cada tipo de espacio."
-        lead="Cada recinto tiene un problema distinto. Partimos del uso que le vas a dar y de lo que miden los equipos, no de un catálogo."
+        eyebrow="Soluciones por espacio"
+        title="¿Qué espacio tenés?"
+        lead="Cada recinto tiene un problema distinto. Elegí el tuyo y te mostramos cómo lo resolvemos."
       />
-      <div className="grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
-        <Celda
-          foto={streaming}
-          alt="Sala de streaming con paneles petróleo y arena detrás del escritorio, vista desde atrás de la cámara"
-          encuadre="object-[40%_50%]"
-          titulo="Salas de streaming"
-          texto="Voz clara y sin eco, sin ruido de la calle, y una sala que se ve bien en cámara. Para productoras y canales."
-          pie={<span className={tagClass}>Nuestro foco</span>}
-        />
-        <Celda
-          foto={estudio}
-          alt="Control room con paneles grafito detrás de los monitores, nube acústica en el techo y trampas de graves en las esquinas"
-          encuadre="object-[50%_50%]"
-          titulo="Estudios de grabación"
-          texto="Control rooms y salas de toma con una respuesta medida, para mezclar y grabar con confianza."
-        />
-        <Celda
-          foto={comercio}
-          alt="Restaurante con paneles acústicos beige para reducir el ruido"
-          encuadre="object-[70%_50%]"
-          titulo="Comercios y oficinas"
-          texto="Restaurantes, locales y salas de reunión: menos ruido y conversaciones que se entienden."
-          pie={
-            <Link href="/empresas" className={cn(tagClass, "underline")}>
-              Proyectos para empresas →
+      <ul className="grid gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
+        {ESPACIOS.map((e) => (
+          <li key={e.href} className="min-w-0">
+            <Link href={e.href} className="group block">
+              <Image
+                src={e.foto}
+                alt={e.alt}
+                sizes="(min-width: 981px) 25vw, (min-width: 721px) 50vw, 100vw"
+                placeholder="blur"
+                className={`aspect-[4/3] w-full rounded-card object-cover ${e.encuadre}`}
+              />
+              <h3 className="mt-5">{e.titulo}</h3>
+              <p className="mt-2 text-small text-muted">{e.texto}</p>
+              <span className="mt-3 inline-block text-[13px] font-medium text-accent group-hover:underline">
+                Ver soluciones →
+              </span>
             </Link>
-          }
-        />
-        <Celda
-          consulta
-          foto={aula}
-          alt="Aula de música con paneles triangulares petróleo y beige, un atril y una guitarra"
-          encuadre="object-[50%_40%]"
-          titulo="Consultá tu caso particular"
-          texto="Sala de ensayo, home studio, aula, auditorio o un problema de ruido con el vecino."
-          pie={
-            <a
-              href={WA_DIRECT_URL}
-              target="_blank"
-              rel="noopener"
-              className={cn(tagClass, "underline")}
-            >
-              Escribinos →
-            </a>
-          }
-        />
-      </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-12 text-small text-muted">
+        ¿Sala de ensayo, aula, auditorio o un problema de ruido con el vecino?{" "}
+        <a
+          href={WA_DIRECT_URL}
+          target="_blank"
+          rel="noopener"
+          className="font-medium text-fg underline"
+        >
+          Contanos tu caso
+        </a>
+        .
+      </p>
     </Section>
   );
 }

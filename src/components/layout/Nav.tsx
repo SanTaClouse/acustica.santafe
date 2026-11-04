@@ -1,16 +1,17 @@
 import Link from "next/link";
+import { RUBROS } from "@/content/rubros";
 import { LogoHorizontal } from "@/components/brand/LogoHorizontal";
 import { CartButton } from "@/components/cart/CartButton";
 import { Container } from "@/components/ui/Container";
 
 // Rutas absolutas ("/#seccion") para que funcionen desde cualquier página.
 const LINKS = [
-  ["/empresas", "Empresas"],
-  ["/#servicios", "Servicios"],
-  ["/#proceso", "Proceso"],
-  ["/#nosotros", "Nosotros"],
   ["/#productos", "Productos"],
-  ["/#a-medida", "A medida"],
+  [RUBROS.estudios.path, "Estudios"],
+  [RUBROS.streaming.path, "Streaming"],
+  [RUBROS.homeStudio.path, "Home studio"],
+  ["/empresas", "Empresas"],
+  ["/#nosotros", "Nosotros"],
   ["#contacto", "Contacto"],
 ] as const;
 

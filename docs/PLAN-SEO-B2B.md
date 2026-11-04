@@ -16,21 +16,26 @@ description, schema `LocalBusiness`, sitemap con imágenes, OG). Los límites er
   la home y Google la trata como duplicado.
 - `/empresas`: problemas, rubros, proceso, diferenciales, formulario de propuesta (sale por
   WhatsApp) y FAQ. Schema `Service` + `BreadcrumbList` + `FAQPage`.
-- Banda "Empresas e instituciones" en la home y enlaces internos (nav, footer, celda de comercios).
+- Enlaces internos a `/empresas` (nav, footer, grilla de espacios de la home).
 - Vercel Web Analytics con eventos `WhatsApp` (cualquier clic a wa.me) y `Propuesta empresa`.
 - Sitemap con `/empresas`, página 404 con `noindex`.
 
 **Pendiente fuera del código (lo hace el equipo):**
 
 - [ ] Activar Web Analytics en el proyecto de Vercel. Los eventos propios requieren plan Pro.
-- [ ] Verificar el dominio en Google Search Console (por DNS) y enviar `/sitemap.xml`.
+- [x] Verificar el dominio en Google Search Console (por DNS). Falta enviar `/sitemap.xml`.
 - [ ] Crear u optimizar el perfil de Google Business (categoría, fotos, zona de servicio, reseñas).
 
 ## Fase 2 · Páginas por rubro y por producto
 
-- `/soluciones/[rubro]` desde un archivo de contenido: oficinas, salas de reunión, restaurantes,
-  auditorios, colegios, streaming, estudios. Cada una con 600–1000 palabras propias, productos
-  recomendados, FAQ y schema `Service`. Enlazarlas desde la grilla de rubros de `/empresas`.
+- ✅ (rama `web-rubros`, nov. 2026) Una página por público, con tono propio: `/estudios-de-grabacion`
+  (técnico, medición y RT60), `/salas-de-streaming` (voz y estética en cámara) y `/home-studio`
+  (qué comprar y dónde va). Contenido en `src/content/rubros.ts`, schema `Service` +
+  `BreadcrumbList` + `FAQPage`, productos recomendados y CTA que abre la consulta con el tipo de
+  espacio. La home quedó como puerta: hero → productos → espacios → servicios → nosotros → FAQ.
+  Se sacó el cotizador con precios: la web no muestra ningún precio.
+- Pendiente: alargar cada página a 600–1000 palabras propias cuando haya obras y fotos reales, y
+  sumar subrubros de empresa (oficinas, restaurantes, auditorios, colegios) desde `/empresas`.
 - `/productos/[id]` generado desde `products.json`, con schema `Product`.
 - Páginas de ciudad (Rosario, Paraná, Córdoba, CABA) **solo con contenido real** (obras ahí).
 

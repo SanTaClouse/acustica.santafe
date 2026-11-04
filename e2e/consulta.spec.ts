@@ -15,7 +15,7 @@ async function waText(page: Page) {
     .getByRole("link", { name: "Pedir presupuesto por WhatsApp" })
     .getAttribute("href");
   const url = new URL(href!);
-  expect(url.origin + url.pathname).toBe("https://wa.me/5493424639480");
+  expect(url.origin + url.pathname).toBe("https://wa.me/5493424683441");
   return url.searchParams.get("text")!;
 }
 
@@ -68,35 +68,45 @@ test("arma una consulta de producto y la envía a WhatsApp con el formato acorda
   await expect(consulta(page).getByText("2 × Panel absorbente")).toBeVisible();
 });
 
-test("diseña un panel a medida, ve el precio y lo suma a la consulta", async ({
+test("cada tarjeta arranca con el color de su foto y los kits ofrecen mix", async ({
   page,
   isMobile,
 }) => {
   await page.goto("/");
-  const seccion = page.locator("#a-medida");
-  await seccion.getByRole("button", { name: "Hexagonal" }).click();
-  await seccion.getByLabel("Ancho (cm)").fill("100");
-  await expect(seccion.getByText("$ 92.900")).toBeVisible();
-
-  await seccion.getByLabel("Ancho (cm)").fill("20");
+  const tarjeta = (nombre: string) =>
+    page
+      .getByRole("article")
+      .filter({ has: page.getByRole("heading", { name: nombre }) });
   await expect(
-    seccion.getByRole("button", { name: "Agregar a mi consulta" }),
-  ).toBeDisabled();
-  await seccion.getByLabel("Ancho (cm)").fill("100");
+    tarjeta("Panel Slim").getByText("Tela · Gris claro"),
+  ).toBeVisible();
+  await expect(
+    tarjeta("Panel absorbente").getByRole("button", { name: "Mix a elección" }),
+  ).toHaveCount(0);
 
-  await seccion.getByRole("button", { name: "Agregar a mi consulta" }).click();
+  const kit = tarjeta("Kit Streaming");
+  await expect(kit.getByText("Tela · Mix a elección")).toBeVisible();
+  await kit.getByRole("button", { name: "Agregar Kit Streaming" }).click();
   await abrirConsulta(page, isMobile);
   expect(await waText(page)).toContain(
-    "• 1 × Panel a medida (Hexagonal · 100 cm de ancho · 50 mm · Tela grafito · Pared · $ 92.900 c/u estimado)",
+    "• 1 × Kit Streaming (4 paneles + 1 nube · Tela mix a elección)",
   );
 });
 
-test("la banda de productoras suma el proyecto, fija el tipo de espacio y abre el panel", async ({
+test("la web no muestra precios", async ({ page }) => {
+  for (const path of ["/", "/salas-de-streaming", "/empresas"]) {
+    await page.goto(path);
+    await expect(page.locator("body")).not.toContainText(/\$\s?\d/);
+  }
+});
+
+test("el botón de un rubro suma el proyecto, fija el tipo de espacio y abre el panel", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/salas-de-streaming");
   await page
     .getByRole("button", { name: "Consultar por una sala de streaming" })
+    .first()
     .click();
   const dialog = consulta(page);
   await expect(dialog).toBeVisible();
@@ -150,7 +160,7 @@ test("botón flotante de WhatsApp con el mensaje predefinido", async ({
   await expect(wa).toBeVisible();
   await expect(wa).toHaveAttribute(
     "href",
-    "https://wa.me/5493424639480?text=Hola%2C%20vengo%20de%20la%20web.",
+    "https://wa.me/5493424683441?text=Hola%2C%20vengo%20de%20la%20web.",
   );
   await expect(wa).toHaveAttribute("target", "_blank");
 

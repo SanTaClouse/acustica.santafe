@@ -1,9 +1,18 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
 import { Container } from "./Container";
 
-export function Section({ id, children }: { id: string; children: ReactNode }) {
+export function Section({
+  id,
+  className,
+  children,
+}: {
+  id: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <section id={id} className="pt-(--section)">
+    <section id={id} className={cn("pt-(--section)", className)}>
       <Container>{children}</Container>
     </section>
   );

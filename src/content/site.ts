@@ -8,8 +8,8 @@ export const SITE_DESCRIPTION =
   "Fabricamos paneles acústicos a medida y acondicionamos estudios, salas de streaming, oficinas y comercios. Medición, diseño e instalación. Envíos a todo el país.";
 
 // El 9 después del 54 es obligatorio en wa.me para celulares argentinos.
-export const WHATSAPP = "5493424639480";
-export const WHATSAPP_DISPLAY = "+54 9 342 463-9480";
+export const WHATSAPP = "5493424683441";
+export const WHATSAPP_DISPLAY = "+54 9 342 468-3441";
 export const WA_DIRECT_MESSAGE = "Hola, vengo de la web.";
 
 export const INSTAGRAM_URL = "https://instagram.com/acustica.santafe";
@@ -42,4 +42,9 @@ export const PLAZOS = [
 ] as const;
 
 // Tela que muestran las tarjetas al cargar (debe existir en products.json).
+// Un producto con "telaFoto" arranca con esa, para que coincida con la foto.
 export const TELA_POR_DEFECTO = "grafito";
+
+// Opción extra de los packs y kits ("mix": true en products.json): piezas de
+// varios colores que se definen por WhatsApp. El hex es el de la ilustración.
+export const TELA_MIX = { id: "mix", nombre: "Mix a elección", hex: "#3A3D40" };

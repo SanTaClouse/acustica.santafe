@@ -60,7 +60,7 @@ Detalle: …
 Enviado desde acusticasantafe.com
 ```
 
-- **Número**: constante `WHATSAPP = "5493424639480"` (se muestra como +54 9 342 463-9480). El 9 después del 54 es obligatorio para celulares argentinos en wa.me.
+- **Número**: constante `WHATSAPP = "5493424683441"` (se muestra como +54 9 342 468-3441). El 9 después del 54 es obligatorio para celulares argentinos en wa.me.
 - En mobile hay un botón flotante "Mi consulta · N".
 
 ## 5. Catálogo (`data/products.json`)

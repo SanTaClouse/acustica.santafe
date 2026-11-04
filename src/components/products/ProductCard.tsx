@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useId, useState } from "react";
 import type { Producto, Tela } from "@/content/catalog";
-import { TELA_POR_DEFECTO } from "@/content/site";
+import { TELA_MIX, TELA_POR_DEFECTO } from "@/content/site";
 import { productItem } from "@/lib/cart";
 import { cn } from "@/lib/cn";
 import { buttonClass } from "@/components/ui/button";
@@ -14,6 +14,13 @@ import { COLOR_SIN_TELA, ProductShape } from "./ProductShape";
 
 const ARCOIRIS =
   "bg-[conic-gradient(#d9a0a0,#d8cf9b,#9fc4a1,#9db7d4,#c2a6d2,#d9a0a0)]";
+// Cuartos de negro, petróleo, arena y gris claro.
+const CUARTOS =
+  "bg-[conic-gradient(#151617_0_25%,#1F4E57_0_50%,#CFC5B4_0_75%,#B9BBBC_0)]";
+
+// "Otro" y "Mix" no tienen un color único: llevan un patrón en lugar del hex.
+const patron = (t: Tela) =>
+  t.id === "otro" ? ARCOIRIS : t.id === TELA_MIX.id ? CUARTOS : undefined;
 
 export function ProductCard({
   producto: p,
@@ -29,10 +36,11 @@ export function ProductCard({
   const uid = useId();
   const [medida, setMedida] = useState(p.medidas[0]);
   const [espesor, setEspesor] = useState(p.espesores[0] ?? "");
-  const [telaId, setTelaId] = useState(TELA_POR_DEFECTO);
+  const [telaId, setTelaId] = useState(p.telaFoto ?? TELA_POR_DEFECTO);
   const [qty, setQty] = useState(1);
 
-  const tela = p.tela ? (telas.find((t) => t.id === telaId) ?? null) : null;
+  const opciones = p.mix ? [...telas, TELA_MIX] : telas;
+  const tela = p.tela ? (opciones.find((t) => t.id === telaId) ?? null) : null;
   // Foto real si existe (una general o una por tela); si no, la ilustración.
   const foto = typeof p.imagen === "string" ? p.imagen : p.imagen?.[telaId];
 
@@ -57,11 +65,9 @@ export function ProductCard({
                 <span
                   className={cn(
                     "size-5 rounded-full border border-black/10",
-                    tela.id === "otro" && ARCOIRIS,
+                    patron(tela),
                   )}
-                  style={
-                    tela.id === "otro" ? undefined : { background: tela.hex }
-                  }
+                  style={patron(tela) ? undefined : { background: tela.hex }}
                 />
                 {tela.nombre}
               </span>
@@ -121,17 +127,17 @@ export function ProductCard({
               Tela · {tela.nombre}
             </span>
             <div className="flex flex-wrap gap-2">
-              {telas.map((t) => (
+              {opciones.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   aria-label={t.nombre}
                   aria-pressed={t.id === telaId}
                   onClick={() => setTelaId(t.id)}
-                  style={t.id === "otro" ? undefined : { background: t.hex }}
+                  style={patron(t) ? undefined : { background: t.hex }}
                   className={cn(
                     "size-7.5 rounded-full border border-line aria-pressed:shadow-[0_0_0_2px_var(--color-bg),0_0_0_4px_var(--color-fg)]",
-                    t.id === "otro" && ARCOIRIS,
+                    patron(t),
                   )}
                 />
               ))}

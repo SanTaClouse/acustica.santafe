@@ -1,7 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { serviceItem } from "@/lib/cart";
-import { buttonClass } from "@/components/ui/button";
+import { buttonClass, type ButtonVariant } from "@/components/ui/button";
 import { cart } from "./cart-store";
 
 export function AddServiceButton({
@@ -22,26 +23,30 @@ export function AddServiceButton({
   );
 }
 
-// Banda de productoras: suma el proyecto, fija el tipo de espacio y abre el panel.
-export function StreamingCta() {
+// Páginas por rubro: suma el proyecto, fija el tipo de espacio y abre el panel.
+export function ProyectoCta({
+  item,
+  espacio,
+  variant,
+  children,
+}: {
+  item: { id: string; nombre: string; detalle: string };
+  espacio: string;
+  variant?: ButtonVariant;
+  children: ReactNode;
+}) {
   return (
     <button
       type="button"
       aria-haspopup="dialog"
       onClick={() => {
-        cart.setEspacio("Sala de streaming");
-        cart.add(
-          serviceItem(
-            "streaming",
-            "Proyecto sala de streaming",
-            "Consulta para productora",
-          ),
-        );
+        cart.setEspacio(espacio);
+        cart.add(serviceItem(item.id, item.nombre, item.detalle));
         cart.open();
       }}
-      className={buttonClass({ variant: "light" })}
+      className={buttonClass({ variant })}
     >
-      Consultar por una sala de streaming
+      {children}
     </button>
   );
 }
