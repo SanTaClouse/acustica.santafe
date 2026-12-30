@@ -1,7 +1,9 @@
 import type { Material } from "@/content/catalog";
 import { AddServiceButton } from "@/components/cart/AddToCart";
 import { FichaAcustica } from "@/components/products/FichaAcustica";
+import { buttonClass } from "@/components/ui/button";
 import { FotoFabricante } from "@/components/ui/FotoFabricante";
+import { lanaDeRocaUrl } from "@/lib/whatsapp";
 
 export function MaterialCard({ material: m }: { material: Material }) {
   return (
@@ -23,7 +25,24 @@ export function MaterialCard({ material: m }: { material: Material }) {
       </dl>
       {m.tecnico && <FichaAcustica tecnico={m.tecnico} />}
       <div className="mt-auto pt-3">
-        <AddServiceButton id={m.id} nombre={m.nombre} detalle="Material" />
+        {m.pagina === "lana-de-roca" ? (
+          <a
+            href={lanaDeRocaUrl(m.nombre)}
+            target="_blank"
+            rel="noopener"
+            aria-label={`Pedir ${m.nombre} por WhatsApp`}
+            className={buttonClass()}
+          >
+            Pedir por WhatsApp
+          </a>
+        ) : (
+          <AddServiceButton
+            id={m.id}
+            nombre={m.nombre}
+            detalle="Dentro de un proyecto"
+            texto="Sumar a mi proyecto"
+          />
+        )}
       </div>
     </article>
   );

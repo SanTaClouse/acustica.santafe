@@ -15,7 +15,7 @@ export function Complementos() {
       <SectionHead
         eyebrow="Complementos"
         title="Lo que un panel no resuelve."
-        lead="No los fabricamos nosotros: los elegimos y los vendemos solos o dentro de tu proyecto."
+        lead="No los fabricamos nosotros: los elegimos según lo que necesita tu espacio."
       />
       <div className="grid gap-6 md:grid-cols-2">
         {complementos.map((c) => (
@@ -53,9 +53,9 @@ export function Complementos() {
         ))}
       </div>
       <p className="mt-8 text-muted">
-        También conseguimos{" "}
+        También vendemos{" "}
         <Link href="/lana-de-roca" className="text-fg underline">
-          lana de roca a pedido
+          lana de roca
         </Link>
         .
       </p>

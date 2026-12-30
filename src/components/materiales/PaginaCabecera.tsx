@@ -12,6 +12,7 @@ export function PaginaCabecera({
   accion,
   foto,
   alt,
+  whatsapp = WA_DIRECT_URL,
 }: {
   nombre: string;
   titulo: string;
@@ -20,6 +21,7 @@ export function PaginaCabecera({
   accion: string;
   foto: string;
   alt: string;
+  whatsapp?: string;
 }) {
   return (
     <Container className="grid items-center gap-12 pt-[clamp(40px,7vw,96px)] lg:grid-cols-[1fr_1.1fr] [&>*]:min-w-0">
@@ -37,7 +39,7 @@ export function PaginaCabecera({
             {accion}
           </a>
           <a
-            href={WA_DIRECT_URL}
+            href={whatsapp}
             target="_blank"
             rel="noopener"
             className={buttonClass({ variant: "ghost" })}

@@ -35,3 +35,16 @@ export function buildWaUrl(text: string): string {
 }
 
 export const WA_DIRECT_URL = buildWaUrl(WA_DIRECT_MESSAGE);
+
+// Lana de roca: el cliente completa los datos que hacen falta para cotizar el envío.
+export function lanaDeRocaUrl(presentacion = ""): string {
+  return buildWaUrl(
+    [
+      "Hola, vengo de la web. Quiero comprar lana de roca.",
+      `Presentación: ${presentacion}`.trimEnd(),
+      "Cantidad (m² o rollos):",
+      "Para qué la necesito:",
+      "Ciudad de entrega:",
+    ].join("\n"),
+  );
+}

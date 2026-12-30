@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
   path: "/aislacion",
   title: "Aislación acústica: paredes, pisos y ruido de pisadas",
   description:
-    "Materiales para que el ruido no pase: manta bajo contrapiso para pisadas, relleno de tabiques, barreras y membranas. Asesoramiento y venta desde Santa Fe.",
+    "Materiales para que el ruido no pase: manta bajo contrapiso para pisadas, relleno de tabiques, barreras y membranas. Proyectos de aislación desde Santa Fe.",
 });
 
 const DIFERENCIA = [
@@ -62,7 +62,7 @@ const PREGUNTAS_AISLACION: Pregunta[] = [
   ],
   [
     "¿Venden solo el material?",
-    "Sí. Sumalo a tu consulta y te pasamos precio y disponibilidad. Si no sabés cuál elegir, contanos el caso.",
+    "Barreras, membranas, rellenos y bandas van dentro de un proyecto: primero vemos por dónde pasa el ruido y después elegimos. La manta EcoFiber Floor y la lana de roca sí se venden sueltas.",
   ],
 ];
 
@@ -248,7 +248,7 @@ export default function Aislacion() {
         <SectionHead
           eyebrow="Materiales"
           title="Según por dónde pasa el ruido."
-          lead="No los fabricamos nosotros: los elegimos y los vendemos solos o dentro de un proyecto."
+          lead="No los fabricamos nosotros: los elegimos y los sumamos a tu proyecto, después de ver el lugar."
         />
         <div className="grid gap-6 md:grid-cols-2">
           {materiales.map((m) => (
@@ -258,7 +258,7 @@ export default function Aislacion() {
         <p className="mt-8 text-muted">
           ¿Buscás lana de roca?{" "}
           <Link href="/lana-de-roca" className="text-fg underline">
-            Mirá las densidades que conseguimos
+            Mirá las presentaciones
           </Link>
           .
         </p>

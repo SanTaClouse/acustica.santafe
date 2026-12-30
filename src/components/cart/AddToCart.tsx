@@ -8,10 +8,12 @@ export function AddServiceButton({
   id,
   nombre,
   detalle,
+  texto = "Agregar a mi consulta",
 }: {
   id: string;
   nombre: string;
   detalle?: string;
+  texto?: string;
 }) {
   return (
     <button
@@ -19,7 +21,7 @@ export function AddServiceButton({
       onClick={() => cart.add(serviceItem(id, nombre, detalle))}
       className={buttonClass()}
     >
-      Agregar a mi consulta
+      {texto}
     </button>
   );
 }

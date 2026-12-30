@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const PAGINAS = [
   ["/aislacion", "Que se escuche menos del otro lado."],
-  ["/lana-de-roca", "Lana de roca en Santa Fe, a pedido."],
+  ["/lana-de-roca", "Lana de roca en Santa Fe."],
 ] as const;
 
 for (const [ruta, titulo] of PAGINAS) {
@@ -52,4 +52,29 @@ test("la manta de piso se suma a la consulta", async ({ page }) => {
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("asf-cart")))
     .toContain("EcoFiber Floor");
+});
+
+test("la lana de roca se pide por WhatsApp con el mensaje preparado", async ({
+  page,
+}) => {
+  await page.goto("/lana-de-roca");
+  const href = await page
+    .getByRole("link", { name: "Pedir Lana de roca de 50 kg/m³ por WhatsApp" })
+    .getAttribute("href");
+  const texto = new URL(href!).searchParams.get("text");
+  expect(texto).toContain("Presentación: Lana de roca de 50 kg/m³");
+  expect(texto).toContain("Ciudad de entrega:");
+  await expect(page.locator("main")).not.toContainText(/stock|a pedido/i);
+});
+
+test("las fotos de materiales no llevan rótulo y la aislación va con proyecto", async ({
+  page,
+}) => {
+  await page.goto("/aislacion");
+  await expect(page.locator("main")).not.toContainText(/imagen ilustrativa/i);
+  await expect(
+    page.locator("#materiales").getByRole("button", {
+      name: "Sumar a mi proyecto",
+    }),
+  ).toHaveCount(6);
 });
