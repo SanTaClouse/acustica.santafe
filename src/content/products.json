@@ -122,7 +122,7 @@
     {
       "id": "panel-triangular",
       "nombre": "Panel triangular",
-      "publicado": true,
+      "publicado": false,
       "fabricado": true,
       "categoria": "pared",
       "forma": "tri",
@@ -324,7 +324,7 @@
       "medidas": ["60 × 60 cm"],
       "espesores": [],
       "tela": false,
-      "imagen": "/productos/difusor-skyline-estudio.jpg",
+      "imagen": "/productos/difusor-skyline-angulo.jpg",
       "tecnico": {
         "tipo": "difusor",
         "modelo": "skyline",
@@ -566,11 +566,6 @@
       {
         "id": "hex",
         "nombre": "Hexagonal",
-        "recargo": 15000
-      },
-      {
-        "id": "tri",
-        "nombre": "Triangular",
         "recargo": 15000
       }
     ],

@@ -1,11 +1,14 @@
 // Genera el catálogo para clientes en PDF con los mismos datos de la web.
-// Uso: node --no-warnings scripts/catalogo.mjs "C:/ruta/Catálogo.pdf"
+// Uso: node --no-warnings scripts/catalogo.mjs "C:/ruta/Catálogo.pdf" "C:/ruta/Precios del catalogo.csv"
+// La planilla de precios vive fuera del repo. En «precio»: un número, «web»
+// (lo calcula con las tarifas del cotizador) o vacío (sale «A cotizar»).
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { absorcion, BANDAS, difusion } from "../src/lib/acustica.ts";
 
-const salida = process.argv[2];
-if (!salida) throw new Error("Falta la ruta del PDF.");
+const [, , salida, planilla] = process.argv;
+if (!salida || !planilla)
+  throw new Error("Faltan las rutas del PDF y de la planilla de precios.");
 const raiz = new URL("../", import.meta.url);
 const leer = (r) => readFileSync(new URL(r, raiz));
 const cat = JSON.parse(leer("src/content/products.json"));
@@ -15,6 +18,68 @@ const logo = leer("public/brand/logo-horizontal.svg").toString();
 const WA = "https://wa.me/5493424639480?text=";
 const coma = (n) => n.toFixed(2).replace(".", ",");
 const hz = (f) => (f >= 1000 ? `${f / 1000}k` : f);
+
+// Excel guarda el CSV en UTF-8 o en Windows-1252, según la opción elegida.
+const bytes = readFileSync(planilla);
+let csv;
+try {
+  csv = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+} catch {
+  csv = new TextDecoder("windows-1252").decode(bytes);
+}
+const filas = csv
+  .split(/\r?\n/)
+  .slice(1)
+  .filter((l) => l.replaceAll(";", "").trim())
+  .map((l) => l.split(";").map((c) => c.trim()));
+const ajuste = (k) => filas.find((f) => f[0] === k)?.[2] ?? "";
+
+function tarifaWeb(id, detalle) {
+  const { espesores, formas } = cat.cotizador;
+  const m2 = (mm) => {
+    const e = espesores.find((x) => x.nombre === mm);
+    if (!e) throw new Error(`Sin tarifa para ${mm}: ${id}, ${detalle}`);
+    return e.precioM2;
+  };
+  const redondear = (n) => Math.round(n / 100) * 100;
+  const hex = detalle.match(/^Lado (\d+) cm · pack × (\d+)$/);
+  if (hex) {
+    const area = ((3 * Math.sqrt(3)) / 2) * (hex[1] / 100) ** 2;
+    const recargo = formas.find((f) => f.id === "hex").recargo;
+    return redondear(area * m2("50 mm") + recargo) * hex[2];
+  }
+  const rect = detalle.match(/^(\d+) × (\d+) cm · (\d+ mm)$/);
+  if (!rect) throw new Error(`No sé calcular «web»: ${id}, ${detalle}`);
+  return redondear(((rect[1] * rect[2]) / 10_000) * m2(rect[3]));
+}
+const precios = filas
+  .filter(([id]) => /^[a-z]/.test(id))
+  .map(([id, detalle, valor = ""]) => {
+    if (!valor) return { id, detalle, precio: null };
+    if (valor.toLowerCase() === "web")
+      return { id, detalle, precio: tarifaWeb(id, detalle) };
+    const limpio = valor.replace(/[$\s.]/g, "").replace(/,\d{1,2}$/, "");
+    if (!/^[1-9]\d*$/.test(limpio))
+      throw new Error(`Precio que no entiendo: ${id}, ${detalle}: «${valor}»`);
+    return { id, detalle, precio: Number(limpio) };
+  });
+const pesos = (n) => `$\u00a0${n.toLocaleString("es-AR")}`;
+const precioDe = (id) => {
+  const suyos = precios.filter((p) => p.id === id);
+  if (!suyos.length) throw new Error(`Falta en la planilla: ${id}`);
+  const con = suyos.filter((p) => p.precio);
+  if (!con.length) return `<p class="precio">A cotizar</p>`;
+  const min = con.reduce((a, b) => (b.precio < a.precio ? b : a));
+  return `<p class="precio">${suyos.length > 1 ? "Desde " : ""}${pesos(min.precio)}<small>${min.detalle}</small></p>`;
+};
+const tablaPrecios = (titulo, items) =>
+  `<div class="lista"><h3>${titulo}</h3><dl>${items
+    .map(([id, nombre]) => {
+      const suyos = precios.filter((p) => p.id === id);
+      if (!suyos.length) throw new Error(`Falta en la planilla: ${id}`);
+      return `<div class="n"><dt>${nombre}</dt></div>${suyos.map((p) => `<div><dt>${p.detalle}</dt><dd>${p.precio ? pesos(p.precio) : "A cotizar"}</dd></div>`).join("")}`;
+    })
+    .join("")}</dl></div>`;
 
 const barras = (bandas) =>
   `<div class="barras">${bandas
@@ -49,7 +114,7 @@ const producto = (id, nota = "") => {
   const p = cat.productos.find((x) => x.id === id);
   if (!p?.publicado) throw new Error(`No publicado: ${id}`);
   return `<article><div><div class="foto" style="background-image:url(${foto(p.imagen)})">${nota ? `<em>${nota}</em>` : ""}</div>${curva(p.tecnico, p.espesores)}</div>
-<div class="txt"><h3>${p.nombre}</h3><p class="res">${p.resumen}</p><p class="det">${p.detalle}</p>
+<div class="txt"><h3>${p.nombre}</h3>${precioDe(id)}<p class="res">${p.resumen}</p><p class="det">${p.detalle}</p>
 <dl>${fila("Medidas", p.medidas.map((m) => m.replaceAll(" ", "\u00a0")).join(" · "))}${fila("Espesor", p.espesores.join(" · "))}${p.tela ? fila("Tela", "Color a elección") : ""}</dl></div></article>`;
 };
 const par = (titulo, texto, ids) =>
@@ -67,11 +132,12 @@ const contenido = [
   ["Cómo trabajamos", 2],
   ["Paneles de pared", 3],
   ["Techo y esquinas", 4],
-  ["Móviles y formas", 5],
+  ["Móviles y listones", 5],
   ["Difusores", 6],
   ["En obra", 7],
   ["Revestimientos y espumas", 8],
   ["Aislación y lana de roca", 9],
+  ["Lista de precios", 10],
 ];
 const [llave, asesor] = cat.servicios;
 
@@ -96,6 +162,9 @@ dl{margin-top:3mm;font-size:8.8pt}dl div{display:grid;grid-template-columns:19mm
 .como .d{margin-top:10mm}.como .d p{margin-top:3mm;color:#6d7073}.idx{margin-top:10mm}.idx div{grid-template-columns:1fr auto;font-size:10pt;padding:1.9mm 0}
 .obra{padding:0;background:#1d1f21;color:#fff}.obra .foto{height:128mm;border-radius:0}.obra .foto+.foto{margin-top:2mm}.obra p{padding:9mm 16mm;font-size:13pt;font-weight:300}
 .mini{display:grid;grid-template-columns:66mm 1fr;gap:8mm;margin-bottom:8mm}.mini .foto{min-height:50mm}.mini small{color:#3f5e78;font-weight:500;font-size:8.5pt}.mini h3{font-size:15pt;margin-top:1mm}
+.aisl .mini{margin-bottom:5mm;gap:7mm}.aisl header{margin-bottom:6mm}.aisl .precio{margin-top:1mm}.aisl .det{margin-top:1.5mm}.aisl dl{margin-top:2mm}.aisl dl div{padding:.9mm 0}
+.precio{margin-top:2mm;font-size:12.5pt;font-weight:600;color:#1d1f21}.precio small{display:block;font-size:8pt;font-weight:400;color:#6d7073}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.lista dl{margin-top:2mm}.lista dl div{grid-template-columns:1fr auto;padding:1.2mm 0}.lista dl .n{border:0;padding-top:4mm}.lista .n dt{color:#1d1f21;font-weight:600}.lista dd{font-weight:500}
 .fin{background:#1d1f21;color:#fff}.fin h2{font-size:40pt;margin-top:60mm;max-width:150mm}.fin a{color:#fff}.fin dl{margin-top:16mm;font-size:12pt}.fin dl div{grid-template-columns:38mm 1fr;border-color:#45484b;padding:3.5mm 0}.fin dt,.fin .chica{color:#b9bbbd}.fin .chica{position:absolute;bottom:14mm;left:16mm;right:16mm;font-size:8pt}
 </style></head><body>
 <section class="portada" style="background-image:url(${foto("portada.jpg")})"><div class="t"><h1>Catálogo<br>de productos</h1><div class="b">${logo}<span>2027</span></div></div></section>
@@ -109,22 +178,11 @@ ${pagina(
 )}
 ${par("Paneles de pared", grupo("pared").resumen, ["panel-absorbente", "panel-hexagonal"])}
 ${par("Techo y esquinas", grupo("techo-esquinas").resumen, ["nube-techo", "trampa-graves"])}
-${par("Móviles y formas", "Una pantalla que se mueve sin obra y triángulos para armar composiciones.", ["panel-movil", ["panel-triangular", "Imagen de referencia"]])}
+${par("Móviles y listones", "Una pantalla que se mueve sin obra y un revestimiento de madera para la pared.", ["panel-movil", ["panel-listones", "Imagen de referencia"]])}
 ${par("Difusores", grupo("difusores").resumen, ["difusor-skyline", "difusor-qrd"])}
 ${pagina(`<div class="foto" style="background-image:url(${foto("obra-sala.jpg")})"></div><div class="foto" style="background-image:url(${foto("obra-control.jpg")})"></div><p>Estudio de grabación tratado con piezas de fabricación propia.</p>${(n++, "")}`, "obra")}
 ${pagina(
   `<header><h2>Revestimientos<br>y espumas</h2><p>No los fabricamos nosotros: los elegimos según lo que necesita tu espacio.</p></header>
-${(() => {
-  const p = cat.productos.find((x) => x.id === "panel-listones");
-  return ficha(
-    p.imagen,
-    "Decorativo",
-    p.nombre,
-    p.resumen,
-    `<dl>${fila("Medida", p.medidas.map((m) => m.replaceAll(" ", "\u00a0")).join(" · "))}</dl>${curva(p.tecnico, p.espesores)}`,
-    "Imagen de referencia",
-  );
-})()}
 ${["revestimiento-pet", "placas-livianas"]
   .map((i) => comp(i))
   .map((c) =>
@@ -133,14 +191,14 @@ ${["revestimiento-pet", "placas-livianas"]
       c.necesidad,
       c.nombre,
       `${c.resumen} ${c.aclaracion}`,
-      curva(c.tecnico),
+      precioDe(c.id) + curva(c.tecnico),
     ),
   )
   .join("")}${pie("Revestimientos y espumas")}`,
 )}
 ${pagina(
   `<header><h2>Aislación<br>y lana de roca</h2><p>Se venden sueltos. Decinos cantidad y ciudad, y coordinamos el envío.</p></header>
-${ficha("/productos/fab-flex.jpg", "Techos, galpones y steel frame", "EcoFiber Flex, manta aluminizada", "Frena el calor y la humedad en una sola capa. Va bajo la chapa, dentro de la pared o alrededor de conductos. No pica.", `<dl>${fila("Rollo", "15 m² · 50 mm")}${fila("Material", "Fibra de poliéster de 525 g/m² con cara de aluminio")}</dl>`)}
+${ficha("/productos/fab-flex.jpg", "Techos, galpones y steel frame", "EcoFiber Flex, manta aluminizada", "Frena el calor y la humedad en una sola capa. Va bajo la chapa, dentro de la pared o alrededor de conductos. No pica.", `${precioDe("ecofiber-flex")}<dl>${fila("Rollo", "15 m² · 50 mm")}${fila("Material", "Fibra de poliéster de 525 g/m² con cara de aluminio")}</dl>`)}
 ${["lana-roca-50", "lana-roca-100"]
   .map(mat)
   .map((m) =>
@@ -149,19 +207,41 @@ ${["lana-roca-50", "lana-roca-100"]
       m.necesidad,
       m.nombre,
       m.resumen,
-      datos(m) + curva(m.tecnico),
+      precioDe(m.id) + datos(m) + curva(m.tecnico),
     ),
   )
   .join("")}
 <p class="det"><b>También:</b> lana de roca a granel, en paquetes de 5 kg.</p>
 <p class="det"><b>Dentro de un proyecto:</b> barreras vinílicas, membranas, bandas para perfiles, compuestos para salas de máquinas, bajo piso y relleno de tabiques. Primero vemos por dónde pasa el ruido.</p>${pie("Aislación y lana de roca")}`,
+  "aisl",
+)}
+${pagina(
+  `<header><h2>Lista de precios</h2><p>Precios en pesos al ${ajuste("FECHA")}. Pueden cambiar: confirmalos antes de comprar. El envío y la colocación se cotizan aparte.</p></header><div class="dos">
+${tablaPrecios("Fabricación propia", [
+  ["panel-absorbente", "Panel absorbente"],
+  ["panel-hexagonal", "Panel hexagonal"],
+  ["nube-techo", "Nube acústica de techo, con kit de suspensión"],
+  ["trampa-graves", "Trampa de graves de esquina"],
+  ["panel-movil", "Panel móvil con ruedas"],
+  ["difusor-skyline", "Difusor Skyline"],
+  ["difusor-qrd", "Difusor QRD"],
+])}
+${tablaPrecios("Revestimientos y materiales", [
+  ["panel-listones", "Panel de listones"],
+  ["revestimiento-pet", "Placas de PET"],
+  ["placas-livianas", "Placas livianas de espuma, por unidad"],
+  ["ecofiber-flex", "EcoFiber Flex, manta aluminizada"],
+  ["lana-roca-50", "Lana de roca de 50 kg/m³"],
+  ["lana-roca-100", "Lana de roca de 100 kg/m³"],
+  ["lana-roca-granel", "Lana de roca a granel"],
+])}</div>${pie("Lista de precios")}`,
 )}
 <section class="fin">${logo}<h2>Contanos qué pasa en tu espacio.</h2><dl>
 ${fila("WhatsApp", `<a href="${WA}${encodeURIComponent("Hola, vi el catálogo y quiero hacer una consulta.")}">+54 9 342 463-9480</a>`)}
 ${fila("Instagram", `<a href="https://instagram.com/acustica.santafe">@acustica.santafe</a>`)}
 ${fila("Web", `<a href="https://acusticasantafe.com">acusticasantafe.com</a>`)}
 ${fila("Base", "Santa Fe, Argentina. Trabajamos en todo el país")}</dl>
-<p class="chica">Los precios se cotizan según medida, cantidad y destino. Los valores acústicos son estimados por cálculo.</p></section>
+<p class="chica">Precios en pesos al ${ajuste("FECHA")}, sin envío ni colocación. Las medidas especiales se cotizan aparte. Los valores acústicos son estimados por cálculo.</p></section>
 </body></html>`;
 
 const b = await chromium.launch();
@@ -189,4 +269,9 @@ await p.pdf({
   tagged: true,
 });
 await b.close();
+const vence = ajuste("VENCE INDIGO").split("/").reverse().join("-");
+if (vence && new Date(`${vence}T23:59:59`) - Date.now() < 7 * 864e5)
+  console.log(
+    `Atención: la lista de Índigo vence el ${ajuste("VENCE INDIGO")}.`,
+  );
 console.log(problemas.length ? problemas.join("\n") : "Catálogo listo");

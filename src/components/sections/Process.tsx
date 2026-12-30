@@ -1,5 +1,5 @@
 import { Section, SectionHead } from "@/components/ui/Section";
-import { DecayChart } from "./DecayChart";
+import { ClapChart } from "./ClapChart";
 
 const PASOS = [
   ["Consulta", "Nos contás qué hacés en el espacio y qué te molesta."],
@@ -42,17 +42,18 @@ export function Process() {
         <div>
           <div className="eyebrow">Lo que medimos</div>
           <h3 className="mt-4 mb-3 text-[28px] font-light">
-            Tiempo de reverberación, antes y después.
+            Cuánto dura un aplauso en tu sala.
           </h3>
           <p className="text-small text-muted">
-            El RT60 indica cuánto tarda el sonido en caer 60 dB. Una sala de voz
-            o de grabación pide valores bajos y parejos.{" "}
+            Si el sonido queda dando vueltas, las palabras se pisan. Medimos ese
+            tiempo antes de empezar y otra vez al terminar. Se llama tiempo de
+            reverberación, o RT60.{" "}
             {MEDICION.ejemplo
-              ? "Así se ve una mejora típica (ejemplo ilustrativo)."
-              : "Así cambió en uno de nuestros proyectos."}
+              ? "El dibujo es un ejemplo ilustrativo."
+              : "Los valores son de uno de nuestros proyectos."}
           </p>
         </div>
-        <DecayChart antes={MEDICION.antes} despues={MEDICION.despues} />
+        <ClapChart antes={MEDICION.antes} despues={MEDICION.despues} />
       </div>
     </Section>
   );
