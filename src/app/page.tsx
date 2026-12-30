@@ -10,9 +10,11 @@ import { getCatalog } from "@/content/catalog";
 import { JsonLd, NEGOCIO_ID, pageMetadata } from "@/content/seo";
 import { About } from "@/components/sections/About";
 import { Faq, PREGUNTAS, StreamingBand } from "@/components/sections/Closing";
+import { Complementos } from "@/components/sections/Complementos";
 import { Configurator } from "@/components/sections/Configurator";
 import { EmpresasBand } from "@/components/sections/EmpresasBand";
 import { Hero, Promises } from "@/components/sections/Hero";
+import { Kits } from "@/components/sections/Kits";
 import { Process } from "@/components/sections/Process";
 import { Products } from "@/components/sections/Products";
 import { Services } from "@/components/sections/Services";
@@ -64,10 +66,8 @@ const jsonLd = {
               "@type": "Product",
               name: p.nombre,
               description: p.resumen,
-              ...(typeof p.imagen === "string" && {
-                image: `${SITE_URL}${p.imagen}`,
-              }),
-              brand: { "@id": NEGOCIO },
+              ...(p.imagen && { image: `${SITE_URL}${p.imagen}` }),
+              ...(p.fabricado && { brand: { "@id": NEGOCIO } }),
             },
           })),
           ...servicios.map((s) => ({
@@ -106,14 +106,16 @@ export default function Home() {
       <JsonLd data={jsonLd} />
       <Hero />
       <Promises />
-      <Spaces />
       <Services />
-      <EmpresasBand />
       <Process />
-      <About />
-      <Products />
-      <Configurator />
+      <Spaces />
+      <EmpresasBand />
       <StreamingBand />
+      <Products />
+      <Kits />
+      <Complementos />
+      <Configurator />
+      <About />
       <Faq />
     </>
   );

@@ -4,11 +4,10 @@ import { SITE_URL } from "@/content/site";
 
 // La home lista sus fotos de producto para Google Imágenes.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const fotos = getCatalog()
-    .productos.flatMap((p) =>
-      typeof p.imagen === "string" ? [p.imagen] : Object.values(p.imagen ?? {}),
-    )
-    .map((src) => `${SITE_URL}${src}`);
+  const { productos, kits } = getCatalog();
+  const fotos = [...productos, ...kits].flatMap((p) =>
+    p.imagen ? [`${SITE_URL}${p.imagen}`] : [],
+  );
   return [
     {
       url: SITE_URL,
@@ -20,6 +19,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/empresas`,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/aislacion`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/lana-de-roca`,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
   ];
 }

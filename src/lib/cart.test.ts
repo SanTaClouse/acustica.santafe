@@ -12,29 +12,28 @@ import {
 } from "./cart";
 
 const panel = { id: "panel-absorbente", nombre: "Panel absorbente" };
-const grafito = { nombre: "Grafito" };
 
 describe("productDetail", () => {
-  it("une medida, espesor y tela en minúsculas", () => {
+  it("une medida, espesor y color a elección", () => {
     expect(
       productDetail({
         medida: "120 × 60 cm",
         espesor: "100 mm",
-        tela: grafito,
+        tela: true,
       }),
-    ).toBe("120 × 60 cm · 100 mm · Tela grafito");
+    ).toBe("120 × 60 cm · 100 mm · Color a elección");
   });
 
   it("omite lo que el producto no tiene (difusor: sin espesor ni tela)", () => {
     expect(
-      productDetail({ medida: "60 × 60 cm", espesor: "", tela: null }),
+      productDetail({ medida: "60 × 60 cm", espesor: "", tela: false }),
     ).toBe("60 × 60 cm");
   });
 });
 
 describe("addItem", () => {
   it("suma cantidad cuando se repite la misma configuración", () => {
-    const sel = { medida: "120 × 60 cm", espesor: "100 mm", tela: grafito };
+    const sel = { medida: "120 × 60 cm", espesor: "100 mm", tela: true };
     const cart = addItem(
       addItem([], productItem(panel, sel, 2)),
       productItem(panel, sel, 3),
@@ -46,12 +45,12 @@ describe("addItem", () => {
   it("separa configuraciones distintas del mismo producto", () => {
     const a = productItem(
       panel,
-      { medida: "120 × 60 cm", espesor: "50 mm", tela: grafito },
+      { medida: "120 × 60 cm", espesor: "50 mm", tela: true },
       1,
     );
     const b = productItem(
       panel,
-      { medida: "120 × 60 cm", espesor: "100 mm", tela: grafito },
+      { medida: "120 × 60 cm", espesor: "100 mm", tela: true },
       1,
     );
     expect(addItem(addItem([], a), b)).toHaveLength(2);

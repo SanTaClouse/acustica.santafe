@@ -59,7 +59,7 @@ export const PREGUNTAS: Pregunta[] = [
   ],
   [
     "¿Acondicionar es lo mismo que insonorizar?",
-    "No. Acondicionar mejora cómo suena el sonido dentro de la sala (eco, reverberación, graves). Insonorizar evita que el sonido entre o salga, y requiere intervenir paredes, puertas y ventanas. Los paneles no aíslan.",
+    "No. Acondicionar mejora cómo suena el sonido dentro de la sala (eco, reverberación, graves). Insonorizar evita que el sonido entre o salga, y requiere intervenir paredes, puertas y ventanas. Los paneles no aíslan: para eso sumamos barreras y membranas a la obra.",
   ],
   [
     "¿Cuánto cuesta?",

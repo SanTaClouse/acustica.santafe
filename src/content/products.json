@@ -1,220 +1,298 @@
 {
-  "_nota": "Catálogo de la web. La lista completa, con costos y precios para completar, está en el Google Sheet «Acústica Santa Fe · Catálogo de productos». No se publican precios: el carrito arma un pedido de presupuesto por WhatsApp. Fotos: \"imagen\" con la ruta del archivo en public/ (ej.: \"/productos/panel.jpg\") o un objeto por id de tela; la tarjeta muestra la foto en lugar de la ilustración.",
-  "telas": [
+  "_nota": "Catálogo de la web. La lista completa, con costos y precios para completar, está en el Google Sheet «Acústica Santa Fe · Catálogo de productos». \"publicado\": false oculta un producto o kit sin borrarlo. \"precioDesde\" (opcional, en pesos) muestra «Desde $ …» en la tarjeta. \"tecnico\" define el dato acústico: porosa (un \"armado\" por cada espesor: mm de lana, mm de aire, densidad, foil) o difusor (ranuras o tacos por lado, módulo y profundidad en mm). Sin \"imagen\", la tarjeta muestra una ilustración. Un kit solo se puede publicar completo: \"imagen\" (render de la sala armada) y, en cada pieza, medida, armado (espesor, relleno y densidad) y foto.",
+  "servicios": [
     {
-      "id": "negro",
-      "nombre": "Negro",
-      "hex": "#151617"
+      "id": "llave-en-mano",
+      "nombre": "Proyecto llave en mano",
+      "etiqueta": "Proyecto completo",
+      "destacado": true,
+      "resumen": "Nos encargamos de todo: del diagnóstico a la medición final.",
+      "incluye": [
+        "Visita, medición y evaluación del espacio",
+        "Proyecto con planos y render 3D",
+        "Presupuesto detallado y cronograma",
+        "Fabricación a medida de todo lo necesario",
+        "Instalación y coordinación de obra",
+        "Medición final y documentación de resultados"
+      ]
     },
     {
-      "id": "grafito",
-      "nombre": "Grafito",
-      "hex": "#3A3D40"
-    },
-    {
-      "id": "gris",
-      "nombre": "Gris claro",
-      "hex": "#B9BBBC"
-    },
-    {
-      "id": "arena",
-      "nombre": "Arena",
-      "hex": "#CFC5B4"
-    },
-    {
-      "id": "azul",
-      "nombre": "Azul",
-      "hex": "#3F5E78"
-    },
-    {
-      "id": "petroleo",
-      "nombre": "Petróleo",
-      "hex": "#1F4E57"
-    },
-    {
-      "id": "otro",
-      "nombre": "Otro color (a elección)",
-      "hex": "#E4E4E0"
+      "id": "asesoramiento",
+      "nombre": "Asesoramiento acústico",
+      "etiqueta": "Diagnóstico",
+      "resumen": "Medimos tu espacio y te entregamos un informe técnico con recomendaciones.",
+      "incluye": [
+        "Evaluación presencial y mediciones acústicas",
+        "Volumen, geometría y tiempos de reverberación",
+        "Modos normales y frecuencia de Schroeder",
+        "Ruido de fondo y aislamiento, cuando corresponda",
+        "Recomendaciones priorizadas según el uso del espacio"
+      ]
     }
   ],
   "categorias": [
     {
-      "id": "absorcion",
-      "nombre": "Absorción"
+      "id": "pared",
+      "nombre": "Paneles de pared",
+      "resumen": "Bajan el eco y las reflexiones. Son la base de casi cualquier tratamiento."
     },
     {
-      "id": "decorativos",
-      "nombre": "Decorativos"
-    },
-    {
-      "id": "techo",
-      "nombre": "Techo"
-    },
-    {
-      "id": "graves",
-      "nombre": "Graves"
-    },
-    {
-      "id": "difusion",
-      "nombre": "Difusión"
+      "id": "techo-esquinas",
+      "nombre": "Techo y esquinas",
+      "resumen": "Para cuando la pared no alcanza: la reflexión del techo y los graves."
     },
     {
       "id": "moviles",
-      "nombre": "Móviles"
+      "nombre": "Móviles",
+      "resumen": "Se mueven donde hagan falta, sin obra."
     },
     {
-      "id": "kits",
-      "nombre": "Kits"
+      "id": "difusores",
+      "nombre": "Difusores",
+      "resumen": "No absorben: reparten el sonido para que la sala no quede apagada. Se combinan con paneles."
+    },
+    {
+      "id": "esteticos",
+      "nombre": "Estéticos",
+      "resumen": "Se eligen por cómo se ven. Suman algo de absorción, pero no reemplazan un tratamiento."
     }
   ],
   "productos": [
     {
-      "fabricado": true,
       "id": "panel-absorbente",
       "nombre": "Panel absorbente",
-      "categoria": "absorcion",
+      "publicado": true,
+      "fabricado": true,
+      "categoria": "pared",
       "forma": "rect",
       "resumen": "El panel base de cualquier tratamiento: controla el eco y las reflexiones. Se cuelga en vertical u horizontal.",
-      "detalle": "Marco de pino, lana de roca de alta densidad y tela acústica tensada. Trae ganchos para las dos orientaciones.",
+      "detalle": "Marco de pino, lana de roca de 50 kg/m³, friselina y tela tensada. El de 100 mm lleva 50 mm de lana y 50 mm de cámara de aire. Trae ganchos para las dos orientaciones.",
       "medidas": ["120 × 60 cm", "60 × 60 cm", "120 × 90 cm", "150 × 60 cm"],
-      "espesores": ["50 mm", "100 mm"],
+      "espesores": ["50 mm", "100 mm", "100 mm, todo lana"],
       "tela": true,
-      "imagen": "/productos/panel-absorbente.jpg"
+      "imagen": "/productos/panel-absorbente-real.jpg",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "pared",
+        "armados": [
+          {
+            "lana": 50,
+            "densidad": 50,
+            "foil": true
+          },
+          {
+            "lana": 50,
+            "aire": 50,
+            "densidad": 50,
+            "foil": true
+          },
+          {
+            "lana": 100,
+            "densidad": 50,
+            "foil": true
+          }
+        ]
+      }
     },
     {
-      "fabricado": true,
-      "id": "panel-slim",
-      "nombre": "Panel Slim",
-      "categoria": "absorcion",
-      "forma": "rect",
-      "resumen": "La versión liviana y económica: trabaja sobre la voz. Ideal para videollamadas y home office.",
-      "detalle": "25 mm de espesor, mismo marco de pino y tela acústica.",
-      "medidas": ["120 × 60 cm", "60 × 60 cm"],
-      "espesores": ["25 mm"],
-      "tela": true,
-      "imagen": "/productos/panel-slim.jpg"
-    },
-    {
-      "fabricado": true,
       "id": "panel-hexagonal",
       "nombre": "Panel hexagonal",
-      "categoria": "decorativos",
+      "publicado": true,
+      "fabricado": true,
+      "categoria": "pared",
       "forma": "hex",
-      "resumen": "Hexágonos para armar composiciones combinando colores. Absorben igual que el panel base y suman diseño en cámara.",
-      "detalle": "Pack de 6. Se combinan colores de tela para armar patrones.",
+      "resumen": "Hexágonos para armar composiciones. Absorben como el panel base y suman diseño en cámara.",
+      "detalle": "Pack de 6, para armar patrones.",
       "medidas": ["Lado 30 cm · pack × 6", "Lado 50 cm · pack × 6"],
       "espesores": ["50 mm"],
       "tela": true,
-      "imagen": "/productos/panel-hexagonal.jpg"
+      "imagen": "/productos/panel-hexagonal-real.jpg",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "pared",
+        "armados": [
+          {
+            "lana": 50,
+            "densidad": 50,
+            "foil": true
+          }
+        ]
+      }
     },
     {
-      "fabricado": true,
       "id": "panel-triangular",
       "nombre": "Panel triangular",
-      "categoria": "decorativos",
+      "publicado": true,
+      "fabricado": true,
+      "categoria": "pared",
       "forma": "tri",
       "resumen": "Triángulos para guardas y composiciones geométricas. Se combinan entre sí y con los hexagonales.",
       "detalle": "Pack de 6. Lado 50 cm.",
       "medidas": ["Lado 50 cm · pack × 6"],
       "espesores": ["50 mm"],
       "tela": true,
-      "imagen": "/productos/panel-triangular.jpg"
+      "imagen": "/productos/panel-triangular.jpg",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "pared",
+        "armados": [
+          {
+            "lana": 50,
+            "densidad": 50,
+            "foil": true
+          }
+        ]
+      }
     },
     {
-      "fabricado": true,
-      "id": "panel-listones",
-      "nombre": "Panel de listones",
-      "categoria": "decorativos",
-      "forma": "listones",
-      "resumen": "Listones de madera sobre fieltro acústico negro. Absorbe y suma calidez a livings, recepciones y locales.",
-      "detalle": "Listones de pino o MDF enchapado sobre fieltro acústico de PET.",
-      "medidas": ["240 × 60 cm", "120 × 60 cm"],
-      "espesores": [],
-      "tela": false,
-      "imagen": "/productos/panel-listones.jpg"
-    },
-    {
-      "fabricado": true,
       "id": "panel-imagen",
       "nombre": "Panel con imagen",
-      "categoria": "decorativos",
+      "publicado": true,
+      "fabricado": true,
+      "categoria": "pared",
       "forma": "rect",
       "resumen": "La tela lleva impresa la foto o el diseño que elijas. Se cuelga como un cuadro y absorbe como un panel.",
       "detalle": "Tela sublimada con tu imagen. Pasanos el archivo por WhatsApp y te confirmamos si la resolución alcanza.",
       "medidas": ["120 × 60 cm", "150 × 90 cm", "A medida"],
       "espesores": ["50 mm"],
       "tela": false,
-      "imagen": "/productos/panel-imagen.jpg"
+      "imagen": "/productos/panel-imagen.jpg",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "pared",
+        "armados": [
+          {
+            "lana": 50,
+            "densidad": 50,
+            "foil": true
+          }
+        ]
+      }
     },
     {
-      "fabricado": true,
       "id": "nube-techo",
       "nombre": "Nube acústica de techo",
-      "categoria": "techo",
+      "publicado": true,
+      "fabricado": true,
+      "categoria": "techo-esquinas",
       "forma": "nube",
       "resumen": "Panel colgante que corta la reflexión del techo sobre el punto de escucha, de toma o la mesa de reunión.",
-      "detalle": "Se cuelga con cables de acero a la altura que defina el proyecto.",
+      "detalle": "50 mm de lana de roca y 50 mm de cámara de aire. Se cuelga con cables de acero a la altura que defina el proyecto.",
       "medidas": ["120 × 60 cm", "120 × 120 cm"],
-      "espesores": ["100 mm"],
+      "espesores": ["100 mm", "100 mm, todo lana"],
       "tela": true,
-      "imagen": "/productos/nube-techo.jpg"
+      "imagen": "/productos/nube-techo-real.jpg",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "libre",
+        "armados": [
+          {
+            "lana": 50,
+            "aire": 50,
+            "densidad": 50,
+            "foil": true
+          },
+          {
+            "lana": 100,
+            "densidad": 50,
+            "foil": true
+          }
+        ]
+      }
     },
     {
-      "fabricado": true,
       "id": "baffle-colgante",
       "nombre": "Baffle colgante",
-      "categoria": "techo",
+      "publicado": false,
+      "fabricado": true,
+      "categoria": "techo-esquinas",
       "forma": "baffle",
       "resumen": "Paneles verticales colgados del techo: bajan el ruido de restaurantes, gimnasios y oficinas abiertas sin ocupar paredes.",
       "detalle": "Tela en las dos caras y kit de suspensión con cable de acero.",
       "medidas": ["120 × 40 cm", "120 × 60 cm"],
       "espesores": ["50 mm"],
       "tela": true,
-      "imagen": "/productos/baffle-colgante.jpg"
+      "imagen": "/productos/baffle-colgante.jpg",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "libre",
+        "armados": [
+          {
+            "lana": 50,
+            "densidad": 50,
+            "foil": true
+          }
+        ]
+      }
     },
     {
-      "fabricado": true,
       "id": "trampa-graves",
       "nombre": "Trampa de graves de esquina",
-      "categoria": "graves",
+      "publicado": true,
+      "fabricado": true,
+      "categoria": "techo-esquinas",
       "forma": "trampa",
-      "resumen": "Absorbe la energía de baja frecuencia que se acumula en las esquinas.",
-      "detalle": "Sección triangular rellena de lana de roca. Se puede apilar de piso a techo.",
-      "medidas": ["Cateto 50 cm · alto 60 cm", "Cateto 50 cm · alto 120 cm"],
-      "espesores": [],
+      "resumen": "Panel que cruza la esquina, donde se junta la energía grave. El hueco que queda atrás también trabaja.",
+      "detalle": "100 mm rellenos de lana de roca de 50 kg/m³, con marco de pino, friselina y tela tensada.",
+      "medidas": ["200 × 50 cm", "200 × 60 cm"],
+      "espesores": ["100 mm"],
       "tela": true,
-      "imagen": "/productos/trampa-graves.jpg"
+      "imagen": "/productos/trampa-graves-real.jpg",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "esquina",
+        "armados": [
+          {
+            "lana": 100,
+            "densidad": 50,
+            "foil": true,
+            "ancho": 500
+          }
+        ]
+      }
     },
     {
-      "fabricado": true,
-      "id": "difusor",
-      "nombre": "Difusor de madera",
-      "categoria": "difusion",
-      "forma": "difusor",
-      "resumen": "Reparte las reflexiones en lugar de absorberlas: la sala no queda «muerta».",
-      "detalle": "Difusor tipo skyline en pino: tacos de madera de distintas alturas.",
-      "medidas": ["60 × 60 cm"],
-      "espesores": [],
-      "tela": false,
-      "imagen": "/productos/difusor.jpg"
-    },
-    {
-      "fabricado": true,
       "id": "panel-movil",
-      "nombre": "Panel móvil con patas",
+      "nombre": "Panel móvil con ruedas",
+      "publicado": true,
+      "fabricado": true,
       "categoria": "moviles",
       "forma": "movil",
       "resumen": "Pantalla absorbente que se mueve donde haga falta: separa fuentes y arma sets de toma.",
-      "detalle": "Doble cara de tela, patas de apoyo desmontables.",
-      "medidas": ["200 × 100 cm"],
+      "detalle": "Tres capas de lana de roca: 40 kg/m³ en el medio y 100 kg/m³ en las dos caras. Marco de madera a la vista, tela de los dos lados y base con ruedas.",
+      "medidas": ["200 × 80 cm", "Más bajo, a medida"],
       "espesores": ["100 mm"],
       "tela": true,
-      "imagen": "/productos/panel-movil.jpg"
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "libre",
+        "armados": [
+          {
+            "lana": 100,
+            "capas": [
+              {
+                "lana": 25,
+                "densidad": 100
+              },
+              {
+                "lana": 50,
+                "densidad": 40
+              },
+              {
+                "lana": 25,
+                "densidad": 100
+              }
+            ]
+          }
+        ]
+      },
+      "imagen": "/productos/panel-movil-real.jpg"
     },
     {
-      "fabricado": true,
       "id": "separador-escritorio",
       "nombre": "Separador de escritorio",
+      "publicado": false,
+      "fabricado": true,
       "categoria": "moviles",
       "forma": "rect",
       "resumen": "Se fija al escritorio con prensas: menos ruido entre puestos y más privacidad en oficinas y coworkings.",
@@ -222,68 +300,253 @@
       "medidas": ["120 × 50 cm", "140 × 50 cm"],
       "espesores": ["30 mm"],
       "tela": true,
-      "imagen": "/productos/separador-escritorio.jpg"
+      "imagen": "/productos/separador-escritorio.jpg",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "libre",
+        "armados": [
+          {
+            "lana": 30,
+            "densidad": 50
+          }
+        ]
+      }
     },
     {
+      "id": "difusor-skyline",
+      "nombre": "Difusor Skyline",
+      "publicado": true,
       "fabricado": true,
+      "categoria": "difusores",
+      "forma": "difusor",
+      "resumen": "Tacos de madera a distintas alturas: reparte el sonido en todas las direcciones.",
+      "detalle": "169 tacos de pino en 13 alturas, de 1,25 a 16,25 cm, sobre base de fenólico. Terminación negro mate. Unos 18 cm de profundidad y 15 kg. Para la pared de atrás.",
+      "medidas": ["60 × 60 cm"],
+      "espesores": [],
+      "tela": false,
+      "imagen": "/productos/difusor-skyline-real.jpg",
+      "tecnico": {
+        "tipo": "difusor",
+        "modelo": "skyline",
+        "n": 13,
+        "modulo": 40,
+        "profundidad": 150
+      }
+    },
+    {
+      "id": "difusor-qrd",
+      "nombre": "Difusor QRD",
+      "publicado": true,
+      "fabricado": true,
+      "categoria": "difusores",
+      "forma": "difusor",
+      "resumen": "Ranuras verticales de distinta profundidad: abre el sonido hacia los costados.",
+      "detalle": "Caja de fenólico y separadores de MDF, con 7 ranuras de hasta 13 cm. Unos 15 cm de profundidad y 14 kg.",
+      "medidas": ["94 × 53 cm", "A medida"],
+      "espesores": [],
+      "tela": false,
+      "imagen": "/productos/difusor-qrd-real.jpg",
+      "tecnico": {
+        "tipo": "difusor",
+        "modelo": "qrd",
+        "n": 7,
+        "modulo": 70.5,
+        "profundidad": 130
+      }
+    },
+    {
+      "id": "panel-listones",
+      "nombre": "Panel de listones",
+      "publicado": true,
+      "fabricado": false,
+      "categoria": "esteticos",
+      "forma": "listones",
+      "resumen": "Listones símil madera sobre fieltro de PET. Es un revestimiento decorativo: pegado a la pared casi no absorbe.",
+      "detalle": "No lo fabricamos nosotros: lo elegimos y lo sumamos a tu proyecto. Si hay eco, se combina con paneles.",
+      "medidas": ["240 × 60 cm"],
+      "espesores": [],
+      "tela": false,
+      "imagen": "/productos/panel-listones.jpg",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "pared",
+        "armados": [
+          {
+            "lana": 9,
+            "resistividad": 40000,
+            "listones": {
+              "espesor": 12,
+              "abertura": 0.325
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "kits": [
+    {
       "id": "kit-home-studio",
       "nombre": "Kit Home Studio",
-      "categoria": "kits",
-      "forma": "rect",
+      "publicado": false,
       "resumen": "Para mezclar y grabar en casa: paneles en los puntos de primera reflexión y trampas en las esquinas.",
-      "detalle": "6 paneles absorbentes de 120 × 60 cm × 100 mm y 4 trampas de graves de 60 cm (dos por esquina).",
-      "medidas": ["6 paneles + 4 trampas"],
-      "espesores": [],
-      "tela": true,
-      "imagen": "/productos/kit-home-studio.jpg"
+      "piezas": [
+        {
+          "cantidad": 6,
+          "nombre": "Panel absorbente",
+          "medida": "120 × 60 cm",
+          "armado": "100 mm en total: 50 mm de lana de roca de 50 kg/m³ y 50 mm de cámara de aire atrás",
+          "tecnico": {
+            "lana": 50,
+            "aire": 50,
+            "densidad": 50,
+            "foil": true
+          }
+        },
+        {
+          "cantidad": 2,
+          "nombre": "Trampa de graves de esquina",
+          "medida": "200 × 50 cm",
+          "armado": "100 mm rellenos de lana de roca de 50 kg/m³",
+          "foto": "/productos/trampa-graves-real.jpg"
+        }
+      ]
     },
     {
-      "fabricado": true,
       "id": "kit-streaming",
       "nombre": "Kit Streaming",
-      "categoria": "kits",
-      "forma": "rect",
+      "publicado": false,
       "resumen": "Pared de fondo tratada y una nube sobre el escritorio: voz limpia y un fondo que se ve bien en cámara.",
-      "detalle": "4 paneles absorbentes de 120 × 60 cm × 50 mm y 1 nube de techo de 120 × 60 cm.",
-      "medidas": ["4 paneles + 1 nube"],
-      "espesores": [],
-      "tela": true,
-      "imagen": "/productos/kit-streaming.jpg"
+      "piezas": [
+        {
+          "cantidad": 4,
+          "nombre": "Panel absorbente",
+          "medida": "120 × 60 cm",
+          "armado": "50 mm de lana de roca de 50 kg/m³",
+          "tecnico": {
+            "lana": 50,
+            "densidad": 50,
+            "foil": true
+          }
+        },
+        {
+          "cantidad": 1,
+          "nombre": "Nube de techo",
+          "medida": "120 × 60 cm",
+          "armado": "100 mm en total: 50 mm de lana de roca de 50 kg/m³ y 50 mm de cámara de aire, con cables de acero"
+        }
+      ]
     },
     {
-      "fabricado": true,
       "id": "kit-podcast",
       "nombre": "Kit Podcast",
-      "categoria": "kits",
-      "forma": "rect",
+      "publicado": false,
       "resumen": "Para sets de dos o más voces: menos rebote entre micrófonos y un fondo con diseño.",
-      "detalle": "4 paneles absorbentes de 120 × 60 cm × 50 mm y 1 pack de 6 hexagonales de lado 30 cm.",
-      "medidas": ["4 paneles + 6 hexagonales"],
-      "espesores": [],
-      "tela": true,
-      "imagen": "/productos/kit-podcast.jpg"
+      "piezas": [
+        {
+          "cantidad": 4,
+          "nombre": "Panel absorbente",
+          "medida": "120 × 60 cm",
+          "armado": "50 mm de lana de roca de 50 kg/m³",
+          "tecnico": {
+            "lana": 50,
+            "densidad": 50,
+            "foil": true
+          }
+        },
+        {
+          "cantidad": 6,
+          "nombre": "Panel hexagonal",
+          "medida": "Lado 30 cm",
+          "armado": "50 mm de lana de roca de 50 kg/m³",
+          "tecnico": {
+            "lana": 50,
+            "densidad": 50,
+            "foil": true
+          }
+        }
+      ]
     },
     {
-      "fabricado": true,
       "id": "kit-home-office",
       "nombre": "Kit Home Office",
-      "categoria": "kits",
-      "forma": "rect",
+      "publicado": false,
       "resumen": "Videollamadas sin eco con la opción más liviana.",
-      "detalle": "2 paneles Slim de 120 × 60 cm × 25 mm.",
-      "medidas": ["2 paneles Slim"],
-      "espesores": [],
-      "tela": true,
-      "imagen": "/productos/kit-home-office.jpg"
+      "piezas": [
+        {
+          "cantidad": 2,
+          "nombre": "Placa liviana de espuma"
+        }
+      ]
+    }
+  ],
+  "complementos": [
+    {
+      "id": "ecofiber-floor",
+      "nombre": "EcoFiber Floor, manta bajo contrapiso",
+      "publicado": true,
+      "necesidad": "Que no se escuchen las pisadas",
+      "resumen": "Manta de 8 mm que va entre la losa y el contrapiso. Corta el ruido de pasos, golpes y muebles arrastrados.",
+      "aclaracion": "Baja el ruido de impacto de 70 a 51 dB, según el fabricante. La tenemos en Santa Fe.",
+      "imagen": "/productos/fab-floor.jpg",
+      "alt": "Corte de un entrepiso con la manta entre la losa y el contrapiso",
+      "enlace": "/aislacion#pisadas"
+    },
+    {
+      "id": "aislacion",
+      "nombre": "Barreras y membranas aislantes",
+      "publicado": true,
+      "necesidad": "Que el ruido no pase",
+      "resumen": "Material pesado que va dentro de paredes, tabiques y cielorrasos para frenar el sonido que entra o sale.",
+      "aclaracion": "Se coloca en obra. Antes de recomendarlo hay que ver paredes, puertas y ventanas.",
+      "imagen": "/productos/fab-tabique.jpg",
+      "alt": "Tabique en obra, relleno antes de cerrarlo con placas",
+      "enlace": "/aislacion"
+    },
+    {
+      "id": "revestimiento-pet",
+      "nombre": "Placas y diseños de PET",
+      "publicado": true,
+      "necesidad": "Que la pared se vea terminada",
+      "resumen": "Placas de fieltro PET, lisas o caladas, para revestir la pared o colgar del techo.",
+      "aclaracion": "El dato es de una placa de 9 mm con 5 cm de aire atrás. Pegada a la pared absorbe muy poco. La foto muestra otro formato del mismo material.",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "pared",
+        "armados": [
+          {
+            "lana": 9,
+            "aire": 50,
+            "resistividad": 40000
+          }
+        ]
+      },
+      "imagen": "/productos/fab-sala-pet.jpg",
+      "alt": "Sala de música con paneles oscuros de fibra de PET en las paredes"
+    },
+    {
+      "id": "placas-livianas",
+      "nombre": "Placas livianas de espuma",
+      "publicado": true,
+      "necesidad": "Algo liviano y rápido de colocar",
+      "resumen": "Lisas o con relieve, se pegan directo a la pared, sin marco. Son la opción fina, desde 25 mm.",
+      "aclaracion": "El dato es de una placa lisa de 50 mm. En lugares con público, primero revisamos el certificado de comportamiento al fuego.",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "pared",
+        "armados": [
+          {
+            "lana": 50,
+            "resistividad": 8000
+          }
+        ]
+      },
+      "imagen": "/productos/fab-espuma.jpg",
+      "alt": "Living con una pared cubierta de placas de espuma con relieve"
     }
   ],
   "cotizador": {
-    "_nota": "Tarifas del cotizador «Diseñá tu panel». Copia de la pestaña «Tarifas cotizador» del Sheet: si cambian allá, actualizarlas acá. kitTecho: precio del kit de suspensión por panel (0 = incluido; null = «a confirmar»). recargoTelaPedido es una fracción (0.1 = 10 %).",
+    "_nota": "Tarifas del cotizador «Diseñá tu panel». Copia de la pestaña «Tarifas cotizador» del Sheet: si cambian allá, actualizarlas acá. kitTecho: precio del kit de suspensión por panel (0 = incluido; null = «a confirmar»).",
     "espesores": [
-      {
-        "nombre": "25 mm",
-        "precioM2": 50000
-      },
       {
         "nombre": "50 mm",
         "precioM2": 120000,
@@ -312,37 +575,154 @@
       }
     ],
     "kitTecho": 0,
-    "recargoTelaPedido": 0,
     "medidaMin": 40,
     "medidaMax": 300
   },
-  "servicios": [
+  "materiales": [
     {
-      "id": "asesoramiento",
-      "nombre": "Asesoramiento acústico",
-      "etiqueta": "Diagnóstico",
-      "resumen": "Medimos tu espacio y te entregamos un informe técnico con recomendaciones.",
-      "incluye": [
-        "Evaluación presencial y mediciones acústicas",
-        "Volumen, geometría y tiempos de reverberación",
-        "Modos normales y frecuencia de Schroeder",
-        "Ruido de fondo y aislamiento, cuando corresponda",
-        "Recomendaciones priorizadas según el uso del espacio"
-      ]
+      "publicado": true,
+      "id": "lana-pet-tabiques",
+      "pagina": "aislacion",
+      "nombre": "Lana de PET para tabiques",
+      "necesidad": "Voces y televisión del otro lado",
+      "resumen": "Relleno para tabiques y cielorrasos en seco. Es fibra de poliéster: no pica y se corta fácil.",
+      "datos": [
+        ["Presentación", "Rollo de 15 m² y 50 mm"],
+        ["Gramaje", "525 g/m²"],
+        ["Térmico", "1,024 m²K/W, según el fabricante"]
+      ],
+      "imagen": "/productos/fab-rollo-pet.jpg",
+      "alt": "Rollos de lana de PET en una obra con estructura de acero"
     },
     {
-      "id": "llave-en-mano",
-      "nombre": "Proyecto llave en mano",
-      "etiqueta": "Proyecto completo",
-      "destacado": true,
-      "resumen": "Nos encargamos de todo: del diagnóstico a la medición final.",
-      "incluye": [
-        "Mediciones iniciales y objetivos",
-        "Diseño con render 3D del espacio",
-        "Presupuesto detallado y cronograma",
-        "Fabricación, instalación y coordinación de obra",
-        "Medición final y documentación de resultados"
-      ]
+      "publicado": true,
+      "id": "barreras-membranas",
+      "pagina": "aislacion",
+      "nombre": "Barrera vinílica y membrana",
+      "necesidad": "Paredes livianas que dejan pasar todo",
+      "resumen": "Láminas finas y pesadas que van entre placas o dentro de la pared para sumar masa sin perder espacio.",
+      "datos": [
+        ["Vinílica", "3 mm · 5,4 kg/m²"],
+        ["Membrana", "4 mm · 5,2 kg/m²"],
+        ["Presentación", "Rollos de 1 × 5 m"]
+      ],
+      "imagen": "/productos/fab-barrera.jpg",
+      "alt": "Rollos de barrera vinílica"
+    },
+    {
+      "publicado": true,
+      "id": "bandas-perfiles",
+      "pagina": "aislacion",
+      "nombre": "Bandas para perfiles",
+      "necesidad": "Vibraciones que viajan por la estructura",
+      "resumen": "Cinta autoadhesiva que separa el perfil del piso, el techo y las paredes en construcción en seco.",
+      "datos": [
+        ["Anchos", "50, 70 y 100 mm"],
+        ["Espesor", "3 mm"],
+        ["Presentación", "Rollos de 25 m"]
+      ],
+      "imagen": "/productos/fab-bandas.jpg",
+      "alt": "Rollos de banda acústica autoadhesiva"
+    },
+    {
+      "publicado": true,
+      "id": "compuestos",
+      "pagina": "aislacion",
+      "nombre": "Compuesto y bicapa",
+      "necesidad": "Motores, compresores y salas de máquinas",
+      "resumen": "Combinan una barrera con una capa que desacopla. El compuesto suma además una cara absorbente.",
+      "datos": [
+        ["Compuesto", "Placa de 1 × 1 m y 30 mm"],
+        ["Bicapa", "Rollo de 1 × 5 m y 8 mm"]
+      ],
+      "imagen": "/productos/fab-compuesto.jpg",
+      "alt": "Placa compuesta con capa absorbente y barrera"
+    },
+    {
+      "publicado": true,
+      "id": "lana-pet-aluminizada",
+      "pagina": "aislacion",
+      "nombre": "Lana de PET aluminizada",
+      "necesidad": "Techos y conductos",
+      "resumen": "Manta de poliéster con una cara de aluminio, que también funciona como barrera de vapor.",
+      "datos": [
+        ["Presentación", "Rollo de 15 m² y 50 mm"],
+        ["Gramaje", "525 g/m²"]
+      ],
+      "imagen": "/productos/fab-conductos.jpg",
+      "alt": "Conductos de aire envueltos en manta aluminizada"
+    },
+    {
+      "publicado": true,
+      "id": "bajo-piso",
+      "pagina": "aislacion",
+      "nombre": "Bajo piso acústico",
+      "necesidad": "Pisos que suenan al caminar",
+      "resumen": "Manta fina que nivela y amortigua debajo del piso.",
+      "datos": [
+        ["Espesores", "2 y 5 mm"],
+        ["Presentación", "Rollo de 1 × 20 m"]
+      ],
+      "imagen": "/productos/fab-bajo-piso.jpg",
+      "alt": "Rollo de manta bajo piso"
+    },
+    {
+      "publicado": true,
+      "id": "lana-roca-50",
+      "pagina": "lana-de-roca",
+      "nombre": "Lana de roca de 50 kg/m³",
+      "necesidad": "La más usada en paneles",
+      "resumen": "Rollo flexible con foil de aluminio en una cara. El foil va siempre hacia atrás.",
+      "datos": [
+        ["Medida", "5 × 0,60 m (3 m²)"],
+        ["Espesor", "50 mm"]
+      ],
+      "imagen": "/productos/fab-lana-50.jpg",
+      "alt": "Rollo de lana de roca con foil de aluminio",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "pared",
+        "armados": [
+          {
+            "lana": 50,
+            "densidad": 50,
+            "foil": true
+          }
+        ]
+      }
+    },
+    {
+      "publicado": true,
+      "id": "lana-roca-100",
+      "pagina": "lana-de-roca",
+      "nombre": "Lana de roca de 100 kg/m³",
+      "necesidad": "La que se sostiene sola",
+      "resumen": "Placa rígida. Para llegar a 50 mm se usan dos.",
+      "datos": [
+        ["Medida", "1,20 × 0,60 m"],
+        ["Espesor", "25 mm"]
+      ],
+      "imagen": "/productos/fab-lana-100.jpg",
+      "alt": "Paquete de placas de lana de roca de 100 kg por metro cúbico",
+      "tecnico": {
+        "tipo": "porosa",
+        "montaje": "pared",
+        "armados": [
+          {
+            "lana": 25,
+            "densidad": 100
+          }
+        ]
+      }
+    },
+    {
+      "publicado": true,
+      "id": "lana-roca-granel",
+      "pagina": "lana-de-roca",
+      "nombre": "Lana de roca a granel",
+      "necesidad": "Para rellenar huecos",
+      "resumen": "Lana suelta para cavidades y rincones donde no entra una placa.",
+      "datos": [["Presentación", "Paquete de 5 kg"]]
     }
   ]
 }

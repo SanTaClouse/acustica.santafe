@@ -7,17 +7,42 @@ import { cart } from "./cart-store";
 export function AddServiceButton({
   id,
   nombre,
+  detalle,
 }: {
   id: string;
   nombre: string;
+  detalle?: string;
 }) {
   return (
     <button
       type="button"
-      onClick={() => cart.add(serviceItem(id, nombre))}
+      onClick={() => cart.add(serviceItem(id, nombre, detalle))}
       className={buttonClass()}
     >
       Agregar a mi consulta
+    </button>
+  );
+}
+
+// Hero: suma el proyecto y abre el panel para contar el caso.
+export function ProyectoCta() {
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={() => {
+        cart.add(
+          serviceItem(
+            "proyecto",
+            "Proyecto acústico",
+            "Medición, diseño 3D y fabricación",
+          ),
+        );
+        cart.open();
+      }}
+      className={buttonClass({ variant: "ink" })}
+    >
+      Contanos tu proyecto
     </button>
   );
 }

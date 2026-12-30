@@ -41,5 +41,5 @@ export const PLAZOS = [
   "A definir",
 ] as const;
 
-// Tela que muestran las tarjetas al cargar (debe existir en products.json).
-export const TELA_POR_DEFECTO = "grafito";
+// El color no se elige en la web: se define con el cliente en cada caso.
+export const COLOR_A_ELECCION = "Color a elección";

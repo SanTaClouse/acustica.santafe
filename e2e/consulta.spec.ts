@@ -28,8 +28,7 @@ test("arma una consulta de producto y la envía a WhatsApp con el formato acorda
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "Panel absorbente" }) });
   await card.getByLabel("Espesor").selectOption("100 mm");
-  await card.getByRole("button", { name: "Azul" }).click();
-  await expect(card.getByText("Tela · Azul")).toBeVisible();
+  await expect(card.getByText("0,80", { exact: true })).toBeVisible();
   await card.getByRole("button", { name: "Más" }).click();
   await card.getByRole("button", { name: "Agregar Panel absorbente" }).click();
   await expect(page.getByRole("status")).toHaveText(
@@ -54,7 +53,7 @@ test("arma una consulta de producto y la envía a WhatsApp con el formato acorda
       "Tipo de espacio: Estudio de grabación",
       "",
       "Mi consulta:",
-      "• 2 × Panel absorbente (120 × 60 cm · 100 mm · Tela azul)",
+      "• 2 × Panel absorbente (120 × 60 cm · 100 mm · Color a elección)",
       "",
       "Enviado desde acusticasantafe.com",
     ].join("\n"),
@@ -87,7 +86,7 @@ test("diseña un panel a medida, ve el precio y lo suma a la consulta", async ({
   await seccion.getByRole("button", { name: "Agregar a mi consulta" }).click();
   await abrirConsulta(page, isMobile);
   expect(await waText(page)).toContain(
-    "• 1 × Panel a medida (Hexagonal · 100 cm de ancho · 50 mm · Tela grafito · Pared · $ 92.900 c/u estimado)",
+    "• 1 × Panel a medida (Hexagonal · 100 cm de ancho · 50 mm · Color a elección · Pared · $ 92.900 c/u estimado)",
   );
 });
 
@@ -132,7 +131,9 @@ test("filtrar oculta tarjetas sin perder lo elegido", async ({ page }) => {
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "Panel absorbente" }) });
   await card.getByLabel("Medida").selectOption("60 × 60 cm");
-  await page.getByRole("button", { name: "Graves", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Techo y esquinas", exact: true })
+    .click();
   await expect(card).toBeHidden();
   await expect(
     page.getByRole("heading", { name: "Trampa de graves de esquina" }),
@@ -179,4 +180,38 @@ test("la nav lleva a Quiénes somos", async ({ page, isMobile }) => {
   await expect(
     page.getByRole("heading", { name: "Acústica a medida para cada espacio." }),
   ).toBeInViewport();
+});
+
+test("el proyecto es la acción principal de la hero", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Contanos tu proyecto" }).click();
+  await expect(consulta(page).getByText("Proyecto acústico")).toBeVisible();
+  expect(await waText(page)).toContain("• Proyecto acústico");
+});
+
+test("no se ofrecen kits sin definir ni colores para elegir", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: /^Kit / })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Grafito" })).toHaveCount(0);
+  for (const name of ["Difusor Skyline", "Difusor QRD"])
+    await expect(page.getByRole("heading", { name })).toBeVisible();
+});
+
+test("los complementos se suman a la consulta sin mostrar marca ni precio", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const seccion = page.locator("#complementos");
+  await expect(seccion.getByRole("article")).toHaveCount(4);
+  await expect(seccion).not.toContainText(/\$|[ií]ndigo|distribuidor/i);
+  await seccion
+    .getByRole("article")
+    .filter({ hasText: "Barreras y membranas aislantes" })
+    .getByRole("button", { name: "Agregar a mi consulta" })
+    .click();
+  await abrirConsulta(page, isMobile);
+  expect(await waText(page)).toContain("• Barreras y membranas aislantes");
 });

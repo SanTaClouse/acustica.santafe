@@ -1,6 +1,7 @@
 import { getImageProps } from "next/image";
 import heroMobile from "@/assets/hero-mobile.jpg";
 import hero from "@/assets/hero.jpg";
+import { ProyectoCta } from "@/components/cart/AddToCart";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/Container";
 
@@ -44,18 +45,16 @@ export function Hero() {
           Diseñamos cómo suena tu espacio.
         </h1>
         <p className="max-w-[46ch] text-[clamp(18px,1.7vw,21px)] text-[#1d1f21]/80">
-          Medimos, diseñamos y construimos soluciones acústicas para estudios de
-          grabación, salas de streaming y comercios.
+          Vamos a tu espacio, lo medimos, lo proyectamos en 3D y fabricamos todo
+          lo necesario. Para estudios, salas, comercios y oficinas.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <a href="#productos" className={buttonClass({ variant: "ink" })}>
-            Ver productos
-          </a>
+          <ProyectoCta />
           <a
-            href="#servicios"
+            href="#productos"
             className={buttonClass({ variant: "ink-ghost" })}
           >
-            Pedir asesoramiento
+            Ver productos
           </a>
         </div>
       </Container>

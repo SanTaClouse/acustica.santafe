@@ -1,5 +1,7 @@
 // Lógica pura de "Mi consulta". Sin precios: cada ítem es un pedido de presupuesto.
 
+import { COLOR_A_ELECCION } from "@/content/site";
+
 export type CartItem = {
   key: string;
   nombre: string;
@@ -11,11 +13,11 @@ export type CartItem = {
 export type Seleccion = {
   medida: string;
   espesor: string;
-  tela: { nombre: string } | null;
+  tela: boolean;
 };
 
 export function productDetail({ medida, espesor, tela }: Seleccion): string {
-  return [medida, espesor, tela ? `Tela ${tela.nombre.toLowerCase()}` : ""]
+  return [medida, espesor, tela ? COLOR_A_ELECCION : ""]
     .filter(Boolean)
     .join(" · ");
 }
@@ -33,6 +35,17 @@ export function productItem(
     detalle,
     qty,
   };
+}
+
+export function kitItem(kit: {
+  id: string;
+  nombre: string;
+  piezas: { cantidad: number; nombre: string; medida?: string }[];
+}): CartItem {
+  const detalle = kit.piezas
+    .map((p) => [p.cantidad, "×", p.nombre, p.medida].filter(Boolean).join(" "))
+    .join(" + ");
+  return { key: `${kit.id}|${detalle}`, nombre: kit.nombre, detalle, qty: 1 };
 }
 
 export function serviceItem(

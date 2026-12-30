@@ -16,7 +16,6 @@ const tarifas: Cotizador = {
     { id: "tri", nombre: "Triangular", recargo: 15000 },
   ],
   kitTecho: null,
-  recargoTelaPedido: 0,
   medidaMin: 40,
   medidaMax: 300,
 };
@@ -27,7 +26,6 @@ const base: Diseno = {
   alto: 60,
   espesor: "50 mm",
   ubicacion: "pared",
-  tela: { id: "petroleo", nombre: "Petróleo" },
 };
 
 describe("cotizador", () => {
@@ -77,10 +75,10 @@ describe("cotizador", () => {
 
   it("arma el ítem de la consulta con el detalle y el precio estimado", () => {
     expect(designItem({ ...base, ancho: 60, alto: 120 }, tarifas, 3)).toEqual({
-      key: "diseno|Rectangular · 60 × 120 cm · 50 mm · Tela petróleo · Pared, vertical · $ 86.400 c/u estimado",
+      key: "diseno|Rectangular · 60 × 120 cm · 50 mm · Color a elección · Pared, vertical · $ 86.400 c/u estimado",
       nombre: "Panel a medida",
       detalle:
-        "Rectangular · 60 × 120 cm · 50 mm · Tela petróleo · Pared, vertical · $ 86.400 c/u estimado",
+        "Rectangular · 60 × 120 cm · 50 mm · Color a elección · Pared, vertical · $ 86.400 c/u estimado",
       qty: 3,
     });
     expect(designItem({ ...base, ancho: 10 }, tarifas, 1)).toBeNull();

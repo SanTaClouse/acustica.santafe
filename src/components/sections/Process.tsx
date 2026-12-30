@@ -2,21 +2,17 @@ import { Section, SectionHead } from "@/components/ui/Section";
 import { DecayChart } from "./DecayChart";
 
 const PASOS = [
+  ["Consulta", "Nos contás qué hacés en el espacio y qué te molesta."],
+  ["Medición", "Vamos al lugar y medimos cómo suena hoy."],
+  ["Evaluación", "Definimos qué hace falta, cuánto y dónde."],
   [
-    "Analizamos tu espacio",
-    "Visitamos el recinto, medimos sus condiciones actuales y definimos objetivos según la actividad.",
+    "Proyecto 3D",
+    "Dibujamos los planos y el render, con un presupuesto detallado.",
   ],
+  ["Fabricación", "Hacemos a medida todo lo que el proyecto necesita."],
   [
-    "Diseñamos antes de construir",
-    "Te presentamos el render 3D, la solución acústica y un presupuesto detallado.",
-  ],
-  [
-    "Planificamos y ejecutamos",
-    "Acordamos plazos, etapas y pagos. Fabricamos, instalamos y coordinamos cada etapa.",
-  ],
-  [
-    "Verificamos los resultados",
-    "Medimos de nuevo, ajustamos y te entregamos la documentación técnica.",
+    "Instalación y verificación",
+    "Colocamos, volvemos a medir y te entregamos los resultados.",
   ],
 ];
 
@@ -28,10 +24,10 @@ export function Process() {
     <Section id="proceso">
       <SectionHead
         eyebrow="Cómo funciona"
-        title="De la primera medición a la entrega final."
-        lead="Un proyecto llave en mano en cuatro pasos. Sabés qué vas a recibir, cuánto cuesta y cuándo, antes de empezar la obra."
+        title="Así hacemos un proyecto."
+        lead="Seis pasos. Sabés qué vas a recibir, cuánto cuesta y cuándo, antes de empezar la obra."
       />
-      <ol className="grid gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+      <ol className="grid gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
         {PASOS.map(([titulo, texto], i) => (
           <li key={titulo} className="min-w-0 border-t border-fg pt-6">
             <div className="text-[13px] font-semibold tracking-[0.1em] text-accent tabular-nums">

@@ -1,6 +1,7 @@
 // Lógica pura del cotizador «Diseñá tu panel». Las tarifas vienen de
 // products.json (copia de la pestaña «Tarifas cotizador» del Sheet).
 import type { Cotizador } from "@/content/catalog";
+import { COLOR_A_ELECCION } from "@/content/site";
 import type { CartItem } from "./cart";
 
 export type Forma = Cotizador["formas"][number]["id"];
@@ -12,7 +13,6 @@ export type Diseno = {
   alto: number; // cm; solo cuenta en la forma rectangular
   espesor: string;
   ubicacion: Ubicacion;
-  tela: { id: string; nombre: string };
 };
 
 export type Cotizacion = {
@@ -55,12 +55,11 @@ export function cotizar(d: Diseno, c: Cotizador): Cotizacion | null {
   if (!disenoValido(d, c)) return null;
   const espesor = c.espesores.find((e) => e.nombre === d.espesor)!;
   const forma = c.formas.find((f) => f.id === d.forma);
-  const tela = d.tela.id === "otro" ? 1 + c.recargoTelaPedido : 1;
   const techo = d.ubicacion === "techo";
   const kit = techo && c.kitTecho !== null ? c.kitTecho : 0;
   return {
     porPanel: redondear(
-      areaM2(d.forma, d.ancho, d.alto) * espesor.precioM2 * tela +
+      areaM2(d.forma, d.ancho, d.alto) * espesor.precioM2 +
         (forma?.recargo ?? 0) +
         kit,
     ),
@@ -107,7 +106,7 @@ export function designItem(
     forma,
     medidasTexto(d),
     d.espesor,
-    `Tela ${d.tela.nombre.toLowerCase()}`,
+    COLOR_A_ELECCION,
     ubicacionTexto(d, cot),
     `${formatARS(cot.porPanel)} c/u estimado`,
   ].join(" · ");

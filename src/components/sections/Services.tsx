@@ -24,8 +24,8 @@ export function Services() {
     <Section id="servicios">
       <SectionHead
         eyebrow="Servicios"
-        title="Desde un diagnóstico hasta la obra completa."
-        lead="Podés contratar solo las mediciones y el informe, o delegarnos todo el proyecto. Agregalo a tu consulta y lo vemos juntos."
+        title="Tu proyecto, de la medición a la obra."
+        lead="Nos encargamos de todo, o solo del diagnóstico si ya tenés quien lo ejecute."
       />
       <div className="grid gap-6 md:grid-cols-2">
         {servicios.map((s) => (

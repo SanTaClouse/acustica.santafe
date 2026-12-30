@@ -17,6 +17,8 @@ const MAPA = [
   ["/empresas", "Proyectos para empresas"],
   ["/#servicios", "Servicios"],
   ["/#productos", "Paneles acústicos"],
+  ["/aislacion", "Aislación acústica"],
+  ["/lana-de-roca", "Lana de roca"],
   ["/#a-medida", "Diseñá tu panel"],
   ["/#faq", "Preguntas frecuentes"],
 ] as const;

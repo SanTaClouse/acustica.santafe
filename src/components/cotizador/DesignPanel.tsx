@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
-import type { Cotizador, Tela } from "@/content/catalog";
-import { TELA_POR_DEFECTO } from "@/content/site";
+import type { Cotizador } from "@/content/catalog";
+import { COLOR_A_ELECCION } from "@/content/site";
 import { shade } from "@/lib/color";
 import { cn } from "@/lib/cn";
 import {
@@ -21,8 +21,8 @@ import { controlClass, labelClass } from "@/components/ui/field";
 import { QtyControl } from "@/components/ui/QtyControl";
 import { cart } from "@/components/cart/cart-store";
 
-const ARCOIRIS =
-  "bg-[conic-gradient(#d9a0a0,#d8cf9b,#9fc4a1,#9db7d4,#c2a6d2,#d9a0a0)]";
+// Color neutro de la vista previa: el real se define con el cliente.
+const COLOR_PREVIA = "#3A3D40";
 const pillClass =
   "rounded-full border border-line px-4.5 py-2.75 text-sm leading-none font-medium text-muted aria-pressed:border-fg aria-pressed:text-fg";
 
@@ -150,13 +150,7 @@ function Preview({
   );
 }
 
-export function DesignPanel({
-  tarifas,
-  telas,
-}: {
-  tarifas: Cotizador;
-  telas: Tela[];
-}) {
+export function DesignPanel({ tarifas }: { tarifas: Cotizador }) {
   const uid = useId();
   const [forma, setForma] = useState<Forma>("rect");
   const [ancho, setAncho] = useState("120");
@@ -166,23 +160,19 @@ export function DesignPanel({
       .nombre,
   );
   const [ubicacion, setUbicacion] = useState<Ubicacion>("pared");
-  const [telaId, setTelaId] = useState(TELA_POR_DEFECTO);
   const [qty, setQty] = useState(1);
 
-  const tela = telas.find((t) => t.id === telaId) ?? telas[0];
   const diseno: Diseno = {
     forma,
     ancho: Number(ancho),
     alto: Number(alto),
     espesor,
     ubicacion,
-    tela,
   };
   const cot = cotizar(diseno, tarifas);
   const rango = `Entre ${tarifas.medidaMin} y ${tarifas.medidaMax} cm.`;
   const anchoMal = !medidaValida(diseno.ancho, tarifas);
   const altoMal = forma === "rect" && !medidaValida(diseno.alto, tarifas);
-  const color = tela.id === "otro" ? "#B9BBBC" : tela.hex;
 
   const medida = (
     id: string,
@@ -219,11 +209,11 @@ export function DesignPanel({
           ancho={anchoMal ? 120 : diseno.ancho}
           alto={altoMal ? 60 : diseno.alto}
           ubicacion={ubicacion}
-          color={color}
+          color={COLOR_PREVIA}
         />
         <p className="mt-4 text-center text-small text-muted">
           {cot
-            ? `${tarifas.formas.find((f) => f.id === forma)?.nombre} · ${medidasTexto(diseno)} · ${tela.nombre}`
+            ? `${tarifas.formas.find((f) => f.id === forma)?.nombre} · ${medidasTexto(diseno)} · ${COLOR_A_ELECCION}`
             : "Revisá las medidas para ver tu panel."}
         </p>
       </div>
@@ -304,7 +294,7 @@ export function DesignPanel({
             <span id={`${uid}-ubicacion`} className={labelClass}>
               Ubicación
             </span>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {UBICACIONES.map(([id, nombre]) => (
                 <button
                   key={id}
@@ -320,27 +310,10 @@ export function DesignPanel({
           </div>
         </div>
 
-        <div role="group" aria-labelledby={`${uid}-tela`}>
-          <span id={`${uid}-tela`} className={labelClass}>
-            Tela · {tela.nombre}
-          </span>
-          <div className="flex flex-wrap gap-2">
-            {telas.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                aria-label={t.nombre}
-                aria-pressed={t.id === telaId}
-                onClick={() => setTelaId(t.id)}
-                style={t.id === "otro" ? undefined : { background: t.hex }}
-                className={cn(
-                  "size-7.5 rounded-full border border-line aria-pressed:shadow-[0_0_0_2px_var(--color-bg),0_0_0_4px_var(--color-fg)]",
-                  t.id === "otro" && ARCOIRIS,
-                )}
-              />
-            ))}
-          </div>
-        </div>
+        <p className="text-small text-muted">
+          <b className="font-medium text-fg">{COLOR_A_ELECCION}.</b> Lo
+          definimos con vos según el espacio y las telas disponibles.
+        </p>
 
         <div className="rounded-card border border-line p-5" aria-live="polite">
           <div className="text-xs font-medium tracking-[0.18em] text-muted uppercase">
