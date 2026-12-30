@@ -64,9 +64,7 @@ test("el formulario arma el pedido de propuesta para WhatsApp", async ({
 
 test("la home lleva a /empresas", async ({ page }) => {
   await page.goto("/");
-  await page
-    .getByRole("link", { name: "Cómo trabajamos con empresas" })
-    .click();
+  await page.getByRole("link", { name: /Empresas y comercios/ }).click();
   await expect(page).toHaveURL(/\/empresas$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Acústica para empresas",

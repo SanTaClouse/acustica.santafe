@@ -50,7 +50,14 @@ function Opcion({
   );
 }
 
-export function ProductCard({ producto: p }: { producto: Producto }) {
+// El título sigue el orden de la página: h4 dentro de un grupo, h3 suelto.
+export function ProductCard({
+  producto: p,
+  titulo: Titulo = "h4",
+}: {
+  producto: Producto;
+  titulo?: "h3" | "h4";
+}) {
   const [medida, setMedida] = useState(p.medidas[0]);
   const [espesor, setEspesor] = useState(p.espesores[0] ?? "");
   const [qty, setQty] = useState(1);
@@ -74,9 +81,9 @@ export function ProductCard({ producto: p }: { producto: Producto }) {
           />
         )}
       </div>
-      <h4 className="text-h3 leading-tight font-medium tracking-[-0.01em]">
+      <Titulo className="text-h3 leading-tight font-medium tracking-[-0.01em]">
         {p.nombre}
-      </h4>
+      </Titulo>
       <p className="text-small text-muted">
         {p.resumen} {p.detalle}
       </p>

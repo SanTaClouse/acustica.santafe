@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RUBROS } from "@/content/rubros";
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
@@ -14,12 +15,16 @@ const dtClass = "text-xs font-medium tracking-[0.2em] text-muted uppercase";
 
 // Enlaces internos: ayudan a Google a descubrir y relacionar las páginas.
 const MAPA = [
-  ["/empresas", "Proyectos para empresas"],
-  ["/#servicios", "Servicios"],
   ["/#productos", "Paneles acústicos"],
+  ["/#a-medida", "Paneles a medida"],
   ["/aislacion", "Aislación acústica"],
   ["/lana-de-roca", "Lana de roca"],
-  ["/#a-medida", "Diseñá tu panel"],
+  [RUBROS.estudios.path, "Estudios de grabación"],
+  [RUBROS.streaming.path, "Salas de streaming"],
+  [RUBROS.homeStudio.path, "Home studio"],
+  [RUBROS.iglesias.path, "Iglesias y templos"],
+  ["/empresas", "Empresas e instituciones"],
+  ["/#servicios", "Proyectos"],
   ["/#faq", "Preguntas frecuentes"],
 ] as const;
 

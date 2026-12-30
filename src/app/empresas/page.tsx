@@ -69,20 +69,32 @@ const PASOS = [
 
 const PREGUNTAS_EMPRESAS: Pregunta[] = [
   [
-    "¿Trabajan fuera de Santa Fe?",
-    "Sí, en todo el país. La visita, la fabricación y la instalación se coordinan según el lugar y la escala de la obra.",
+    "¿Cómo se presupuesta?",
+    "Con un relevamiento del espacio: superficie, uso y objetivo acústico. Con eso armamos una propuesta con render 3D, cantidades, presupuesto y cronograma, para que la aprueben antes de fabricar.",
   ],
   [
     "¿Trabajan con nuestro arquitecto o constructora?",
-    "Sí, nos sumamos al equipo de la obra. Si no tienen constructor, lo resolvemos nosotros.",
+    "Sí. Nos sumamos al equipo de la obra con el render, las cantidades y la ubicación de cada pieza. Si no tienen constructor, coordinamos la obra nosotros.",
   ],
   [
-    "¿Cómo se presupuesta?",
-    "Con el relevamiento: superficie, uso del espacio y objetivo acústico. Con eso armamos una propuesta técnica y económica.",
+    "¿Los paneles van a combinar con el diseño del lugar?",
+    "Sí. Definimos formas, colores y ubicación junto con el diseño del espacio, y antes de fabricar ven el render 3D. Pueden pasar casi desapercibidos o ser parte de la decoración.",
   ],
   [
     "¿Cuánto tarda un proyecto?",
-    "Depende de la superficie y de las piezas a fabricar. El cronograma viene con la propuesta.",
+    "Depende de la superficie y de las piezas a fabricar. El cronograma viene por escrito con la propuesta, y la instalación se coordina con ustedes para afectar lo menos posible la actividad.",
+  ],
+  [
+    "¿Cómo sabemos que funcionó?",
+    "Porque lo medimos. Comparamos la medición inicial con la final y les entregamos un informe técnico con los resultados.",
+  ],
+  [
+    "¿Trabajan en auditorios y salones?",
+    "Sí. En espacios grandes, la reverberación hace que la palabra no se entienda aunque el sonido esté fuerte. Medimos el recinto y proponemos un tratamiento para que la palabra se entienda, sin cambiar el carácter del lugar.",
+  ],
+  [
+    "¿Trabajan fuera de Santa Fe?",
+    "Sí, en todo el país. La visita, la fabricación y la instalación se coordinan según el lugar y la escala de la obra.",
   ],
 ];
 

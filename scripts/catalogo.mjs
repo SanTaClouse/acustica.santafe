@@ -15,7 +15,7 @@ const cat = JSON.parse(leer("src/content/products.json"));
 const foto = (r) =>
   `data:image/jpeg;base64,${leer(r.startsWith("/") ? `public${r}` : `scripts/catalogo/${r}`).toString("base64")}`;
 const logo = leer("public/brand/logo-horizontal.svg").toString();
-const WA = "https://wa.me/5493424639480?text=";
+const WA = "https://wa.me/5493424683441?text=";
 const coma = (n) => n.toFixed(2).replace(".", ",");
 const hz = (f) => (f >= 1000 ? `${f / 1000}k` : f);
 
@@ -217,7 +217,7 @@ ${tablaPrecios("Revestimientos y materiales", [
 ])}</div>${pie("Lista de precios")}`,
 )}
 <section class="fin">${logo}<h2>Contanos qué pasa en tu espacio.</h2><dl>
-${fila("WhatsApp", `<a href="${WA}${encodeURIComponent("Hola, vi el catálogo y quiero hacer una consulta.")}">+54 9 342 463-9480</a>`)}
+${fila("WhatsApp", `<a href="${WA}${encodeURIComponent("Hola, vi el catálogo y quiero hacer una consulta.")}">+54 9 342 468-3441</a>`)}
 ${fila("Instagram", `<a href="https://instagram.com/acustica.santafe">@acustica.santafe</a>`)}
 ${fila("Web", `<a href="https://acusticasantafe.com">acusticasantafe.com</a>`)}
 ${fila("Base", "Santa Fe, Argentina. Trabajamos en todo el país")}</dl>

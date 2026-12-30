@@ -15,7 +15,7 @@ async function waText(page: Page) {
     .getByRole("link", { name: "Pedir presupuesto por WhatsApp" })
     .getAttribute("href");
   const url = new URL(href!);
-  expect(url.origin + url.pathname).toBe("https://wa.me/5493424639480");
+  expect(url.origin + url.pathname).toBe("https://wa.me/5493424683441");
   return url.searchParams.get("text")!;
 }
 
@@ -90,12 +90,20 @@ test("diseña un panel a medida sin precio a la vista y lo suma a la consulta", 
   );
 });
 
-test("la banda de productoras suma el proyecto, fija el tipo de espacio y abre el panel", async ({
+test("la web no muestra precios", async ({ page }) => {
+  for (const path of ["/", "/salas-de-streaming", "/empresas"]) {
+    await page.goto(path);
+    await expect(page.locator("body")).not.toContainText(/\$\s?\d/);
+  }
+});
+
+test("el botón de un rubro suma el proyecto, fija el tipo de espacio y abre el panel", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/salas-de-streaming");
   await page
     .getByRole("button", { name: "Consultar por una sala de streaming" })
+    .first()
     .click();
   const dialog = consulta(page);
   await expect(dialog).toBeVisible();
@@ -151,7 +159,7 @@ test("botón flotante de WhatsApp con el mensaje predefinido", async ({
   await expect(wa).toBeVisible();
   await expect(wa).toHaveAttribute(
     "href",
-    "https://wa.me/5493424639480?text=Hola%2C%20vengo%20de%20la%20web.",
+    "https://wa.me/5493424683441?text=Hola%2C%20vengo%20de%20la%20web.",
   );
   await expect(wa).toHaveAttribute("target", "_blank");
 

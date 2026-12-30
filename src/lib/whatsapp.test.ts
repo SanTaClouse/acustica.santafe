@@ -59,13 +59,13 @@ describe("buildMessage", () => {
 describe("enlaces de WhatsApp", () => {
   it("usa el número con el 9 y codifica el texto", () => {
     expect(buildWaUrl("Hola & chau")).toBe(
-      "https://wa.me/5493424639480?text=Hola%20%26%20chau",
+      "https://wa.me/5493424683441?text=Hola%20%26%20chau",
     );
   });
 
   it("el enlace directo lleva el mensaje predefinido", () => {
     expect(WA_DIRECT_URL).toBe(
-      "https://wa.me/5493424639480?text=Hola%2C%20vengo%20de%20la%20web.",
+      "https://wa.me/5493424683441?text=Hola%2C%20vengo%20de%20la%20web.",
     );
   });
 });

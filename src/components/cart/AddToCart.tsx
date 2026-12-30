@@ -1,7 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { serviceItem } from "@/lib/cart";
-import { buttonClass } from "@/components/ui/button";
+import { buttonClass, type ButtonVariant } from "@/components/ui/button";
 import { cart } from "./cart-store";
 
 export function AddServiceButton({
@@ -26,49 +27,37 @@ export function AddServiceButton({
   );
 }
 
-// Hero: suma el proyecto y abre el panel para contar el caso.
-export function ProyectoCta() {
-  return (
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      onClick={() => {
-        cart.add(
-          serviceItem(
-            "proyecto",
-            "Proyecto acústico",
-            "Medición, diseño 3D y fabricación",
-          ),
-        );
-        cart.open();
-      }}
-      className={buttonClass({ variant: "ink" })}
-    >
-      Contanos tu proyecto
-    </button>
-  );
-}
+// Suma el proyecto y abre el panel para contar el caso. Las páginas por rubro
+// además fijan el tipo de espacio.
+const PROYECTO = {
+  id: "proyecto",
+  nombre: "Proyecto acústico",
+  detalle: "Medición, diseño 3D y fabricación",
+};
 
-// Banda de productoras: suma el proyecto, fija el tipo de espacio y abre el panel.
-export function StreamingCta() {
+export function ProyectoCta({
+  item = PROYECTO,
+  espacio,
+  variant = "ink",
+  children = "Contanos tu proyecto",
+}: {
+  item?: { id: string; nombre: string; detalle: string };
+  espacio?: string;
+  variant?: ButtonVariant;
+  children?: ReactNode;
+}) {
   return (
     <button
       type="button"
       aria-haspopup="dialog"
       onClick={() => {
-        cart.setEspacio("Sala de streaming");
-        cart.add(
-          serviceItem(
-            "streaming",
-            "Proyecto sala de streaming",
-            "Consulta para productora",
-          ),
-        );
+        if (espacio) cart.setEspacio(espacio);
+        cart.add(serviceItem(item.id, item.nombre, item.detalle));
         cart.open();
       }}
-      className={buttonClass({ variant: "light" })}
+      className={buttonClass({ variant })}
     >
-      Consultar por una sala de streaming
+      {children}
     </button>
   );
 }

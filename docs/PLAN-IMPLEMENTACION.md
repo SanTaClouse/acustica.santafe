@@ -259,7 +259,7 @@ Validaciones adicionales durante el build: IDs únicos, `categoria` existente, a
 | `WA_DIRECT_URL`               | `buildWaUrl("Hola, vengo de la web.")`, calculada en build                       |
 | `parseStoredCart(raw)`        | Valida lo leído de `localStorage`. Si está corrupto, devuelve `[]`               |
 
-**Número:** `WHATSAPP = "5493424639480"`. Es la misma línea que +54 342 463-9480; en los enlaces `wa.me` los celulares argentinos llevan el **9** después del 54, como indica el HANDOFF. En pantalla se muestra `+54 9 342 463-9480`.
+**Número:** `WHATSAPP = "5493424683441"`. Es la misma línea que +54 342 468-3441; en los enlaces `wa.me` los celulares argentinos llevan el **9** después del 54, como indica el HANDOFF. En pantalla se muestra `+54 9 342 468-3441`.
 
 ---
 
@@ -325,7 +325,7 @@ Validaciones adicionales durante el build: IDs únicos, `categoria` existente, a
 ### Fase 5: SEO, metadatos e íconos
 
 - `metadata` en el layout: title y description del HANDOFF, `metadataBase: https://acusticasantafe.com`, Open Graph (`locale: es_AR`) y tarjeta de Twitter.
-- JSON-LD `LocalBusiness`: nombre, URL, teléfono `+54 9 342 463-9480`, dirección (`addressLocality`/`addressRegion` Santa Fe, `addressCountry` AR), `areaServed: Argentina`, `sameAs` con Instagram y logo.
+- JSON-LD `LocalBusiness`: nombre, URL, teléfono `+54 9 342 468-3441`, dirección (`addressLocality`/`addressRegion` Santa Fe, `addressCountry` AR), `areaServed: Argentina`, `sameAs` con Instagram y logo.
 - Íconos: `icon.svg` (favicon), `apple-icon.png` de 180 y `manifest.ts` con 192/512, generados por `scripts/generate-icons.mjs` (sharp).
 - `opengraph-image.jpg` de 1200×630, generada por script: logo apilado **en blanco** centrado sobre el panel negro de la hero (regla del kit). **Peso < 300 KB**, para que WhatsApp muestre la vista previa (es el canal principal del negocio).
 - `sitemap.ts` y `robots.ts`.
@@ -334,7 +334,7 @@ Validaciones adicionales durante el build: IDs únicos, `categoria` existente, a
 
 ### Fase 6: QA
 
-- **Unitarios (Vitest):** `buildMessage` con y sin nombre, ciudad, nota y servicios; `addItem` (suma y no duplica servicios); `countItems`; `productDetail` (un solo espesor, sin tela); `parseStoredCart` con datos corruptos; `WA_DIRECT_URL` = `https://wa.me/5493424639480?text=Hola%2C%20vengo%20de%20la%20web.`
+- **Unitarios (Vitest):** `buildMessage` con y sin nombre, ciudad, nota y servicios; `addItem` (suma y no duplica servicios); `countItems`; `productDetail` (un solo espesor, sin tela); `parseStoredCart` con datos corruptos; `WA_DIRECT_URL` = `https://wa.me/5493424683441?text=Hola%2C%20vengo%20de%20la%20web.`
 - **E2E (Playwright):** agregar 2 paneles de 100 mm en tela azul, abrir la consulta, completar el formulario y verificar el `href` de wa.me decodificado; recargar y comprobar que persiste; probar la banda de streaming; botones flotantes en 360 px y 1440 px; el enlace "Nosotros" lleva a la sección.
 - **Accesibilidad:** axe sin violaciones; recorrido completo con teclado; foco visible; contraste ≥ 4.5:1 en ambos temas (incluido el texto blanco sobre la hero, el contador azul y el botón de WhatsApp); `prefers-reduced-motion`.
 - **Rendimiento:** Lighthouse mobile ≥ 95 en las cuatro categorías; LCP de la hero < 2,5 s.

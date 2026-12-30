@@ -8,8 +8,8 @@ export const SITE_DESCRIPTION =
   "Fabricamos paneles acústicos a medida y acondicionamos estudios, salas de streaming, oficinas y comercios. Medición, diseño e instalación. Envíos a todo el país.";
 
 // El 9 después del 54 es obligatorio en wa.me para celulares argentinos.
-export const WHATSAPP = "5493424639480";
-export const WHATSAPP_DISPLAY = "+54 9 342 463-9480";
+export const WHATSAPP = "5493424683441";
+export const WHATSAPP_DISPLAY = "+54 9 342 468-3441";
 export const WA_DIRECT_MESSAGE = "Hola, vengo de la web.";
 
 export const INSTAGRAM_URL = "https://instagram.com/acustica.santafe";
@@ -20,6 +20,7 @@ export const TIPOS_DE_ESPACIO = [
   "Estudio de grabación",
   "Home studio",
   "Sala de ensayo",
+  "Iglesia o templo",
   "Comercio u oficina",
   "Otro",
 ] as const;

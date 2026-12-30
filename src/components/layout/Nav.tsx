@@ -1,18 +1,20 @@
 import Link from "next/link";
+import { RUBROS } from "@/content/rubros";
 import { LogoHorizontal } from "@/components/brand/LogoHorizontal";
 import { CartButton } from "@/components/cart/CartButton";
 import { Container } from "@/components/ui/Container";
 
 // Rutas absolutas ("/#seccion") para que funcionen desde cualquier página.
+// No entran más en 981 px; home studio y a medida quedan en la home y el pie, y el contacto en el botón de WhatsApp y el pie.
 const LINKS = [
   ["/#servicios", "Proyectos"],
-  ["/#proceso", "Proceso"],
-  ["/empresas", "Empresas"],
   ["/#productos", "Productos"],
   ["/aislacion", "Aislación"],
-  ["/#a-medida", "A medida"],
+  [RUBROS.estudios.path, "Estudios"],
+  [RUBROS.streaming.path, "Streaming"],
+  [RUBROS.iglesias.path, "Iglesias"],
+  ["/empresas", "Empresas"],
   ["/#nosotros", "Nosotros"],
-  ["#contacto", "Contacto"],
 ] as const;
 
 export function Nav() {
