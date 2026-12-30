@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
   path: "/lana-de-roca",
   title: "Lana de roca en Santa Fe: rollos, placas y granel",
   description:
-    "Lana de roca de 50 y 100 kg/m³ y a granel en Santa Fe, con envío coordinado. Comparación con lana de vidrio para tabiques, techos y obra.",
+    "Lana de roca de 50 y 100 kg/m³ y a granel en Santa Fe, con envío coordinado. Diferencias con la lana de vidrio para tu obra.",
 });
 
 const ELEGIR = [
@@ -26,36 +26,39 @@ const ELEGIR = [
 
 // Vale para lanas sin revestimiento, en construcción en seco.
 const COMPARACION = [
-  ["Frío y calor", "Muy buena", "Muy buena: a igual espesor rinden parecido"],
-  [
-    "Ruido dentro de un tabique",
-    "Muy buena",
-    "Muy buena: pesan más las placas y las uniones",
-  ],
   [
     "Fuego",
-    "No es combustible y soporta más de 1.000 °C",
-    "No es combustible, pero se funde cerca de los 600 °C",
+    "No es combustible y soporta más de 1.000\u00a0°C",
+    "No es combustible, pero se funde cerca de los 600\u00a0°C",
   ],
+  ["Densidad", "50 y 100 kg/m³", "Desde 12 kg/m³ en rollos comunes"],
   [
     "Firmeza",
-    "Desde rollo flexible hasta placa rígida",
-    "Rollo liviano, necesita estructura que lo sostenga",
+    "La placa de 100 kg/m³ se sostiene sola",
+    "El rollo necesita estructura que lo sostenga",
   ],
-  ["Peso", "Más pesada", "Mucho más liviana"],
-  ["Costo por m²", "Más alto", "Bastante más bajo"],
+  [
+    "Usos",
+    "Tabiques, paneles, salas de máquinas y zonas de calor",
+    "Sobre todo relleno de techos y tabiques",
+  ],
 ] as const;
 
 const CONVIENE = [
   {
-    titulo: "Elegí lana de roca",
+    titulo: "Hay calor cerca",
     texto:
-      "Cerca de calor o fuego, en salas de máquinas, detrás de una tela o cuando la placa tiene que sostenerse sola.",
+      "Hogares, calderas y salas de máquinas: soporta temperaturas que funden la de vidrio.",
   },
   {
-    titulo: "Elegí lana de vidrio",
+    titulo: "La placa queda firme",
     texto:
-      "En techos y tabiques comunes de muchos metros, donde manda el costo y el material queda encerrado.",
+      "Sirve para paneles, cielorrasos y paredes donde el relleno no puede caerse ni deformarse.",
+  },
+  {
+    titulo: "La obra pide silencio",
+    texto:
+      "Estudios, salas de ensayo y consultorios: el mismo material rellena la pared y arma los paneles.",
   },
 ];
 
@@ -63,6 +66,10 @@ const PREGUNTAS_LANA: Pregunta[] = [
   [
     "¿Cómo la pido?",
     "Por WhatsApp, con la presentación, la cantidad y tu ciudad. Te pasamos precio, disponibilidad y plazo, y coordinamos el envío con vos.",
+  ],
+  [
+    "¿Vale la pena pagar más que por la de vidrio?",
+    "Sí, si buscás resistencia al calor, placas firmes o un tratamiento acústico. En un tabique común, sin esas exigencias, el ruido baja parecido con las dos.",
   ],
   [
     "¿Más densidad es mejor?",
@@ -129,8 +136,8 @@ export default function LanaDeRoca() {
       <Section id="roca-o-vidrio">
         <SectionHead
           eyebrow="Para la obra"
-          title="¿Lana de roca o lana de vidrio?"
-          lead="En un tabique común aíslan parecido. Cambian la resistencia al fuego, la firmeza y el costo."
+          title="¿Por qué lana de roca y no de vidrio?"
+          lead="Cuesta más, y se nota en tres cosas: aguanta el fuego, queda firme y sirve también para tratar el sonido."
         />
         <table className="block w-full text-left md:table">
           <thead className="sr-only md:not-sr-only md:table-header-group">
@@ -165,7 +172,7 @@ export default function LanaDeRoca() {
           Valores orientativos para lanas sin revestimiento. La resistencia al
           fuego de una pared depende del sistema completo, no solo de la lana.
         </p>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           {CONVIENE.map((c) => (
             <div
               key={c.titulo}
@@ -177,12 +184,12 @@ export default function LanaDeRoca() {
           ))}
         </div>
         <a
-          href={lanaDeRocaUrl("no sé cuál me conviene")}
+          href={lanaDeRocaUrl("necesito asesoramiento")}
           target="_blank"
           rel="noopener"
           className={buttonClass({ className: "mt-8" })}
         >
-          Consultar cuál me conviene
+          Consultar para mi obra
         </a>
       </Section>
 

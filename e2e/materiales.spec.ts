@@ -43,15 +43,15 @@ for (const [ruta, titulo] of PAGINAS) {
     });
 }
 
-test("la manta de piso se suma a la consulta", async ({ page }) => {
+test("la manta aluminizada se suma a la consulta", async ({ page }) => {
   await page.goto("/aislacion");
   await page
-    .locator("#pisadas")
+    .locator("#flex")
     .getByRole("button", { name: "Agregar a mi consulta" })
     .click();
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("asf-cart")))
-    .toContain("EcoFiber Floor");
+    .toContain("EcoFiber Flex");
 });
 
 test("la lana de roca se pide por WhatsApp con el mensaje preparado", async ({
@@ -76,5 +76,5 @@ test("las fotos de materiales no llevan rótulo y la aislación va con proyecto"
     page.locator("#materiales").getByRole("button", {
       name: "Sumar a mi proyecto",
     }),
-  ).toHaveCount(6);
+  ).toHaveCount(5);
 });

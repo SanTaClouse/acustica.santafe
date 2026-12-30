@@ -10,9 +10,9 @@ import { Section, SectionHead } from "@/components/ui/Section";
 
 export const metadata = pageMetadata({
   path: "/aislacion",
-  title: "Aislación acústica: paredes, pisos y ruido de pisadas",
+  title: "Aislación acústica y térmica: techos, paredes y pisos",
   description:
-    "Materiales para que el ruido no pase: manta bajo contrapiso para pisadas, relleno de tabiques, barreras y membranas. Proyectos de aislación desde Santa Fe.",
+    "Manta aluminizada para techos y steel frame, relleno de tabiques, barreras y membranas. Proyectos de aislación desde Santa Fe.",
 });
 
 const DIFERENCIA = [
@@ -38,13 +38,11 @@ const TABIQUES = [
   ["Doble estructura y doble placa, con lana", "230 mm", 60, "60 dB"],
 ] as const;
 
-// Ensayo del fabricante (L'nT), leído de su gráfico: Hz, losa sola y con manta.
-const PISADAS = [
-  [125, 60, 54],
-  [250, 75, 66],
-  [500, 70, 40],
-  [1000, 68, 45],
-  [2000, 58, 32],
+const FLEX = [
+  ["Presentación", "Rollo de 15 m² y 50 mm"],
+  ["Material", "Fibra de poliéster, 525 g/m²"],
+  ["Cara de aluminio", "Barrera de vapor"],
+  ["Colocación", "No pica: se corta y se coloca sin equipo especial"],
 ] as const;
 
 const PREGUNTAS_AISLACION: Pregunta[] = [
@@ -53,8 +51,8 @@ const PREGUNTAS_AISLACION: Pregunta[] = [
     "No. Los paneles bajan el eco dentro de tu ambiente. Para que el ruido no pase hay que intervenir la pared, el piso, el techo o las aberturas.",
   ],
   [
-    "¿Puedo colocar la manta sobre un piso terminado?",
-    "Va entre la losa y el contrapiso, así que se coloca en obra nueva o en una reforma que levante el piso.",
+    "¿La manta aluminizada frena el ruido?",
+    "Ayuda como relleno, pero sola no alcanza. Su fuerte es el calor y la humedad. Para el ruido importan más las placas y las uniones de la pared o el techo.",
   ],
   [
     "¿Cuánto voy a bajar el ruido en mi casa?",
@@ -62,7 +60,7 @@ const PREGUNTAS_AISLACION: Pregunta[] = [
   ],
   [
     "¿Venden solo el material?",
-    "Barreras, membranas, rellenos y bandas van dentro de un proyecto: primero vemos por dónde pasa el ruido y después elegimos. La manta EcoFiber Floor y la lana de roca sí se venden sueltas.",
+    "Barreras, membranas, rellenos y bandas van dentro de un proyecto: primero vemos por dónde pasa el ruido y después elegimos. La manta EcoFiber Flex y la lana de roca sí se venden sueltas.",
   ],
 ];
 
@@ -90,92 +88,44 @@ export default function Aislacion() {
       <PaginaCabecera
         nombre="Aislación"
         titulo="Que se escuche menos del otro lado."
-        lead="Pisadas, voces, música o máquinas: cada ruido pasa por un lugar distinto y se frena con un material distinto."
+        lead="Voces, música, pasos o máquinas: cada ruido pasa por un lugar distinto y se frena con un material distinto."
         ancla="#materiales"
         accion="Ver materiales"
         foto="/productos/fab-tabique.jpg"
         alt="Tabique de construcción en seco relleno con lana de PET, a medio cerrar"
       />
 
-      <Section id="pisadas">
+      <Section id="flex">
         <div className="grid gap-12 rounded-card bg-surface p-[clamp(24px,5vw,64px)] lg:grid-cols-[1fr_1.25fr] [&>*]:min-w-0">
           <FotoFabricante
-            src="/productos/fab-floor.jpg"
-            alt="Corte de un entrepiso con la manta entre la losa y el contrapiso: arriba un chico salta y abajo una persona trabaja tranquila"
+            src="/productos/fab-flex.jpg"
+            alt="Obra en steel frame con las paredes cubiertas de manta aluminizada antes de cerrarlas"
             sizes="(min-width: 1024px) 40vw, 100vw"
-            className="aspect-[5/7]"
+            className="aspect-[4/5]"
           />
-          <div>
-            <div className="eyebrow">Ruido de pisadas</div>
-            <h2 className="mt-4.5">
-              EcoFiber Floor, la manta bajo contrapiso.
-            </h2>
+          <div className="self-center">
+            <div className="eyebrow">Techos, galpones y steel frame</div>
+            <h2 className="mt-4.5">EcoFiber Flex, la manta aluminizada.</h2>
             <p className="mt-6 lead">
-              Se coloca entre la losa y el contrapiso y corta la vibración de
-              pasos, golpes y muebles arrastrados. La tenemos en Santa Fe.
+              Frena el calor y la humedad en una sola capa. Va bajo la chapa,
+              dentro de la pared o alrededor de conductos de aire. La tenemos en
+              Santa Fe.
             </p>
-            <dl className="mt-8 grid grid-cols-2 gap-4">
-              {(
-                [
-                  ["Losa sola", "70 dB"],
-                  ["Con la manta", "51 dB"],
-                ] as const
-              ).map(([nombre, valor]) => (
-                <div key={nombre} className="border-t border-line pt-3">
-                  <dt className="text-small text-muted">{nombre}</dt>
-                  <dd className="text-[clamp(34px,4vw,52px)] font-light tabular-nums">
-                    {valor}
-                  </dd>
+            <dl className="mt-8">
+              {FLEX.map(([nombre, valor]) => (
+                <div
+                  key={nombre}
+                  className="grid gap-x-6 gap-y-1 border-t border-line py-3 md:grid-cols-[10rem_1fr]"
+                >
+                  <dt className="text-muted">{nombre}</dt>
+                  <dd>{valor}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-2 text-xs text-muted">
-              Ruido de impacto que llega al ambiente de abajo (L&apos;nT,w),
-              según el fabricante. Menos es mejor.
-            </p>
-            <div
-              className="mt-6 overflow-x-auto"
-              tabIndex={0}
-              role="region"
-              aria-label="Ruido de impacto por frecuencia"
-            >
-              <table className="w-full text-left text-small tabular-nums">
-                <thead className="text-muted">
-                  <tr>
-                    <th className="py-2 pr-3 font-normal">Hz</th>
-                    {PISADAS.map(([f]) => (
-                      <th key={f} className="py-2 pr-3 font-normal">
-                        {f.toLocaleString("es-AR")}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {(["Losa sola", "Con la manta"] as const).map((n, i) => (
-                    <tr key={n} className="border-t border-line">
-                      <th className="py-2 pr-3 font-medium">{n}</th>
-                      {PISADAS.map((fila) => (
-                        <td key={fila[0]} className="py-2 pr-3">
-                          {fila[i + 1]}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-2 text-xs text-muted">
-              Decibeles en cada frecuencia. Valores aproximados, leídos del
-              gráfico del fabricante.
-            </p>
-            <p className="mt-6 text-small">
-              Rollo de 1,90 × 30 m (57 m²) y 8 mm de espesor. Fibra de poliéster
-              con film plástico en una cara. Incluye cinta para las uniones.
-            </p>
             <div className="mt-8">
               <AddServiceButton
-                id="ecofiber-floor"
-                nombre="EcoFiber Floor, manta bajo contrapiso"
+                id="ecofiber-flex"
+                nombre="EcoFiber Flex, manta aluminizada"
                 detalle="Material"
               />
             </div>

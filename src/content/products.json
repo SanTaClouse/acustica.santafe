@@ -481,15 +481,15 @@
   ],
   "complementos": [
     {
-      "id": "ecofiber-floor",
-      "nombre": "EcoFiber Floor, manta bajo contrapiso",
+      "id": "ecofiber-flex",
+      "nombre": "EcoFiber Flex, manta aluminizada",
       "publicado": true,
-      "necesidad": "Que no se escuchen las pisadas",
-      "resumen": "Manta de 8 mm que va entre la losa y el contrapiso. Corta el ruido de pasos, golpes y muebles arrastrados.",
-      "aclaracion": "Baja el ruido de impacto de 70 a 51 dB, según el fabricante. La tenemos en Santa Fe.",
-      "imagen": "/productos/fab-floor.jpg",
-      "alt": "Corte de un entrepiso con la manta entre la losa y el contrapiso",
-      "enlace": "/aislacion#pisadas"
+      "necesidad": "Que el techo no pase calor",
+      "resumen": "Manta de poliéster de 50 mm con una cara de aluminio, para techos de chapa, steel frame y conductos.",
+      "aclaracion": "Rollo de 15 m². Frena el calor y la humedad, y no pica. La tenemos en Santa Fe.",
+      "imagen": "/productos/fab-conductos.jpg",
+      "alt": "Conductos de aire envueltos en manta aluminizada",
+      "enlace": "/aislacion#flex"
     },
     {
       "id": "aislacion",
@@ -637,20 +637,6 @@
       ],
       "imagen": "/productos/fab-compuesto.jpg",
       "alt": "Placa compuesta con capa absorbente y barrera"
-    },
-    {
-      "publicado": true,
-      "id": "lana-pet-aluminizada",
-      "pagina": "aislacion",
-      "nombre": "Lana de PET aluminizada",
-      "necesidad": "Techos y conductos",
-      "resumen": "Manta de poliéster con una cara de aluminio, que también funciona como barrera de vapor.",
-      "datos": [
-        ["Presentación", "Rollo de 15 m² y 50 mm"],
-        ["Gramaje", "525 g/m²"]
-      ],
-      "imagen": "/productos/fab-conductos.jpg",
-      "alt": "Conductos de aire envueltos en manta aluminizada"
     },
     {
       "publicado": true,
