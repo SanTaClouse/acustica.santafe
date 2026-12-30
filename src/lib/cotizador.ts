@@ -1,5 +1,5 @@
-// Lógica pura del cotizador «Diseñá tu panel». Las tarifas vienen de
-// products.json (copia de la pestaña «Tarifas cotizador» del Sheet).
+// Lógica pura de «Diseñá tu panel»: medidas y texto de la consulta. No muestra
+// precios: se cotiza por WhatsApp.
 import type { Cotizador } from "@/content/catalog";
 import { COLOR_A_ELECCION } from "@/content/site";
 import type { CartItem } from "./cart";
@@ -14,23 +14,6 @@ export type Diseno = {
   espesor: string;
   ubicacion: Ubicacion;
 };
-
-export type Cotizacion = {
-  porPanel: number;
-  kitPendiente: boolean; // va al techo y el kit todavía no tiene precio
-};
-
-// Área de la cara en m². Hexágono regular apoyado sobre un vértice (ancho =
-// 2 × lado) y triángulo equilátero (ancho = lado).
-export function areaM2(forma: Forma, ancho: number, alto: number): number {
-  const cm2 =
-    forma === "hex"
-      ? ((3 * Math.sqrt(3)) / 8) * ancho ** 2
-      : forma === "tri"
-        ? (Math.sqrt(3) / 4) * ancho ** 2
-        : ancho * alto;
-  return cm2 / 10_000;
-}
 
 // Alto real de la pieza, para dibujarla: en hexágonos y triángulos sale del ancho.
 export function altoDe(forma: Forma, ancho: number, alto: number): number {
@@ -47,24 +30,6 @@ export function disenoValido(d: Diseno, c: Cotizador): boolean {
     (d.forma !== "rect" || medidaValida(d.alto, c)) &&
     c.espesores.some((e) => e.nombre === d.espesor)
   );
-}
-
-const redondear = (n: number) => Math.round(n / 100) * 100;
-
-export function cotizar(d: Diseno, c: Cotizador): Cotizacion | null {
-  if (!disenoValido(d, c)) return null;
-  const espesor = c.espesores.find((e) => e.nombre === d.espesor)!;
-  const forma = c.formas.find((f) => f.id === d.forma);
-  const techo = d.ubicacion === "techo";
-  const kit = techo && c.kitTecho !== null ? c.kitTecho : 0;
-  return {
-    porPanel: redondear(
-      areaM2(d.forma, d.ancho, d.alto) * espesor.precioM2 +
-        (forma?.recargo ?? 0) +
-        kit,
-    ),
-    kitPendiente: techo && c.kitTecho === null,
-  };
 }
 
 const ARS = new Intl.NumberFormat("es-AR", {
@@ -84,11 +49,8 @@ export function medidasTexto(d: Diseno): string {
     : `${d.ancho} cm de ancho`;
 }
 
-function ubicacionTexto(d: Diseno, cot: Cotizacion): string {
-  if (d.ubicacion === "techo")
-    return cot.kitPendiente
-      ? "Techo (kit a confirmar)"
-      : "Techo, con kit de suspensión";
+function ubicacionTexto(d: Diseno): string {
+  if (d.ubicacion === "techo") return "Techo, con kit de suspensión";
   if (d.forma !== "rect") return "Pared";
   return d.alto > d.ancho ? "Pared, vertical" : "Pared, horizontal";
 }
@@ -99,16 +61,14 @@ export function designItem(
   c: Cotizador,
   qty: number,
 ): CartItem | null {
-  const cot = cotizar(d, c);
-  if (!cot) return null;
+  if (!disenoValido(d, c)) return null;
   const forma = c.formas.find((f) => f.id === d.forma)?.nombre ?? d.forma;
   const detalle = [
     forma,
     medidasTexto(d),
     d.espesor,
     COLOR_A_ELECCION,
-    ubicacionTexto(d, cot),
-    `${formatARS(cot.porPanel)} c/u estimado`,
+    ubicacionTexto(d),
   ].join(" · ");
   return { key: `diseno|${detalle}`, nombre: "Panel a medida", detalle, qty };
 }

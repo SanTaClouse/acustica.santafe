@@ -8,10 +8,10 @@ export function Configurator() {
     <Section id="a-medida">
       <SectionHead
         eyebrow="A medida"
-        title="Diseñá tu panel y cotizalo al instante."
-        lead="Elegí forma, medidas y dónde va. Ves cómo queda y cuánto sale; lo sumás a tu consulta y te confirmamos por WhatsApp."
+        title="Diseñá tu panel a medida."
+        lead="Elegí forma, medidas y dónde va. Ves cómo queda, lo sumás a tu consulta y te respondemos por WhatsApp."
       />
-      <DesignPanel tarifas={cotizador} />
+      <DesignPanel opciones={cotizador} />
     </Section>
   );
 }

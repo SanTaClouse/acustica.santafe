@@ -1,7 +1,7 @@
 // Genera el catálogo para clientes en PDF con los mismos datos de la web.
 // Uso: node --no-warnings scripts/catalogo.mjs "C:/ruta/Catálogo.pdf" "C:/ruta/Precios del catalogo.csv"
-// La planilla de precios vive fuera del repo. En «precio»: un número, «web»
-// (lo calcula con las tarifas del cotizador) o vacío (sale «A cotizar»).
+// La planilla de precios vive fuera del repo. En «precio»: un número o
+// vacío (sale «A cotizar»).
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { absorcion, BANDAS, difusion } from "../src/lib/acustica.ts";
@@ -34,30 +34,10 @@ const filas = csv
   .map((l) => l.split(";").map((c) => c.trim()));
 const ajuste = (k) => filas.find((f) => f[0] === k)?.[2] ?? "";
 
-function tarifaWeb(id, detalle) {
-  const { espesores, formas } = cat.cotizador;
-  const m2 = (mm) => {
-    const e = espesores.find((x) => x.nombre === mm);
-    if (!e) throw new Error(`Sin tarifa para ${mm}: ${id}, ${detalle}`);
-    return e.precioM2;
-  };
-  const redondear = (n) => Math.round(n / 100) * 100;
-  const hex = detalle.match(/^Lado (\d+) cm · pack × (\d+)$/);
-  if (hex) {
-    const area = ((3 * Math.sqrt(3)) / 2) * (hex[1] / 100) ** 2;
-    const recargo = formas.find((f) => f.id === "hex").recargo;
-    return redondear(area * m2("50 mm") + recargo) * hex[2];
-  }
-  const rect = detalle.match(/^(\d+) × (\d+) cm · (\d+ mm)$/);
-  if (!rect) throw new Error(`No sé calcular «web»: ${id}, ${detalle}`);
-  return redondear(((rect[1] * rect[2]) / 10_000) * m2(rect[3]));
-}
 const precios = filas
   .filter(([id]) => /^[a-z]/.test(id))
   .map(([id, detalle, valor = ""]) => {
     if (!valor) return { id, detalle, precio: null };
-    if (valor.toLowerCase() === "web")
-      return { id, detalle, precio: tarifaWeb(id, detalle) };
     const limpio = valor.replace(/[$\s.]/g, "").replace(/,\d{1,2}$/, "");
     if (!/^[1-9]\d*$/.test(limpio))
       throw new Error(`Precio que no entiendo: ${id}, ${detalle}: «${valor}»`);

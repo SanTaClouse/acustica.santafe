@@ -109,9 +109,7 @@ const kitSchema = z
       });
   });
 
-const precio = z.number().int().nonnegative();
-
-// Tarifas del cotizador «Diseñá tu panel» (copia de la pestaña del Sheet).
+// Opciones de «Diseñá tu panel». Sin precios: el repo es público.
 const cotizadorSchema = z
   .object({
     _nota: z.string().optional(),
@@ -119,7 +117,6 @@ const cotizadorSchema = z
       .array(
         z.object({
           nombre: texto,
-          precioM2: precio,
           porDefecto: z.boolean().optional(),
         }),
       )
@@ -129,11 +126,9 @@ const cotizadorSchema = z
         z.object({
           id: z.enum(["rect", "hex", "tri"]),
           nombre: texto,
-          recargo: precio,
         }),
       )
       .min(1),
-    kitTecho: precio.nullable(),
     medidaMin: z.number().int().positive(),
     medidaMax: z.number().int().positive(),
   })

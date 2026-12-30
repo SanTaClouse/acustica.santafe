@@ -1,21 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { Cotizador } from "@/content/catalog";
-import {
-  areaM2,
-  cotizar,
-  designItem,
-  formatARS,
-  type Diseno,
-} from "./cotizador";
+import { designItem, disenoValido, formatARS, type Diseno } from "./cotizador";
 
-const tarifas: Cotizador = {
-  espesores: [{ nombre: "50 mm", precioM2: 120000 }],
+const opciones: Cotizador = {
+  espesores: [{ nombre: "50 mm" }],
   formas: [
-    { id: "rect", nombre: "Rectangular", recargo: 0 },
-    { id: "hex", nombre: "Hexagonal", recargo: 15000 },
-    { id: "tri", nombre: "Triangular", recargo: 15000 },
+    { id: "rect", nombre: "Rectangular" },
+    { id: "hex", nombre: "Hexagonal" },
   ],
-  kitTecho: null,
   medidaMin: 40,
   medidaMax: 300,
 };
@@ -28,60 +20,35 @@ const base: Diseno = {
   ubicacion: "pared",
 };
 
-describe("cotizador", () => {
-  it("cotiza un rectangular por m² (igual que el Sheet)", () => {
-    expect(cotizar(base, tarifas)).toEqual({
-      porPanel: 86400,
-      kitPendiente: false,
-    });
-  });
-
-  it("calcula el área de hexágonos y triángulos desde el ancho", () => {
-    expect(areaM2("hex", 100, 0)).toBeCloseTo(0.6495, 4);
-    expect(areaM2("tri", 100, 0)).toBeCloseTo(0.433, 3);
-  });
-
-  it("suma el recargo fijo de forma y redondea a $ 100", () => {
-    // 0,6495 m² × 120.000 = 77.942 + 15.000 = 92.942 → 92.900
-    expect(cotizar({ ...base, forma: "hex", ancho: 100 }, tarifas)).toEqual({
-      porPanel: 92900,
-      kitPendiente: false,
-    });
-  });
-
-  it("rechaza medidas fuera de rango", () => {
-    expect(cotizar({ ...base, ancho: 39 }, tarifas)).toBeNull();
-    expect(cotizar({ ...base, alto: 301 }, tarifas)).toBeNull();
-    expect(cotizar({ ...base, ancho: Number.NaN }, tarifas)).toBeNull();
+describe("panel a medida", () => {
+  it("rechaza medidas fuera de rango y espesores que no existen", () => {
+    expect(disenoValido(base, opciones)).toBe(true);
+    expect(disenoValido({ ...base, ancho: 39 }, opciones)).toBe(false);
+    expect(disenoValido({ ...base, alto: 301 }, opciones)).toBe(false);
+    expect(disenoValido({ ...base, ancho: Number.NaN }, opciones)).toBe(false);
+    expect(disenoValido({ ...base, espesor: "7 mm" }, opciones)).toBe(false);
     // En hexágonos el alto no se usa.
-    expect(cotizar({ ...base, forma: "hex", alto: 0 }, tarifas)).not.toBeNull();
+    expect(disenoValido({ ...base, forma: "hex", alto: 0 }, opciones)).toBe(
+      true,
+    );
   });
 
-  it("marca el kit de techo como pendiente mientras no tenga precio", () => {
-    const techo = { ...base, ubicacion: "techo" as const };
-    expect(cotizar(techo, tarifas)).toEqual({
-      porPanel: 86400,
-      kitPendiente: true,
-    });
-    expect(cotizar(techo, { ...tarifas, kitTecho: 20000 })).toEqual({
-      porPanel: 106400,
-      kitPendiente: false,
-    });
-    // Kit incluido (precio 0): no suma ni queda pendiente.
-    expect(
-      designItem(techo, { ...tarifas, kitTecho: 0 }, 1)?.detalle,
-    ).toContain("Techo, con kit de suspensión · $ 86.400");
-  });
-
-  it("arma el ítem de la consulta con el detalle y el precio estimado", () => {
-    expect(designItem({ ...base, ancho: 60, alto: 120 }, tarifas, 3)).toEqual({
-      key: "diseno|Rectangular · 60 × 120 cm · 50 mm · Color a elección · Pared, vertical · $ 86.400 c/u estimado",
+  it("arma el ítem de la consulta con el detalle y sin precio", () => {
+    const detalle =
+      "Rectangular · 60 × 120 cm · 50 mm · Color a elección · Pared, vertical";
+    expect(designItem({ ...base, ancho: 60, alto: 120 }, opciones, 3)).toEqual({
+      key: `diseno|${detalle}`,
       nombre: "Panel a medida",
-      detalle:
-        "Rectangular · 60 × 120 cm · 50 mm · Color a elección · Pared, vertical · $ 86.400 c/u estimado",
+      detalle,
       qty: 3,
     });
-    expect(designItem({ ...base, ancho: 10 }, tarifas, 1)).toBeNull();
+    expect(designItem({ ...base, ancho: 10 }, opciones, 1)).toBeNull();
+  });
+
+  it("en techo aclara que lleva el kit de suspensión", () => {
+    expect(
+      designItem({ ...base, ubicacion: "techo" }, opciones, 1)?.detalle,
+    ).toContain("Techo, con kit de suspensión");
   });
 
   it("formatea pesos argentinos sin decimales", () => {

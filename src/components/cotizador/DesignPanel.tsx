@@ -7,9 +7,8 @@ import { shade } from "@/lib/color";
 import { cn } from "@/lib/cn";
 import {
   altoDe,
-  cotizar,
   designItem,
-  formatARS,
+  disenoValido,
   medidasTexto,
   medidaValida,
   type Diseno,
@@ -150,13 +149,13 @@ function Preview({
   );
 }
 
-export function DesignPanel({ tarifas }: { tarifas: Cotizador }) {
+export function DesignPanel({ opciones }: { opciones: Cotizador }) {
   const uid = useId();
   const [forma, setForma] = useState<Forma>("rect");
   const [ancho, setAncho] = useState("120");
   const [alto, setAlto] = useState("60");
   const [espesor, setEspesor] = useState(
-    (tarifas.espesores.find((e) => e.porDefecto) ?? tarifas.espesores[0])
+    (opciones.espesores.find((e) => e.porDefecto) ?? opciones.espesores[0])
       .nombre,
   );
   const [ubicacion, setUbicacion] = useState<Ubicacion>("pared");
@@ -169,10 +168,10 @@ export function DesignPanel({ tarifas }: { tarifas: Cotizador }) {
     espesor,
     ubicacion,
   };
-  const cot = cotizar(diseno, tarifas);
-  const rango = `Entre ${tarifas.medidaMin} y ${tarifas.medidaMax} cm.`;
-  const anchoMal = !medidaValida(diseno.ancho, tarifas);
-  const altoMal = forma === "rect" && !medidaValida(diseno.alto, tarifas);
+  const valido = disenoValido(diseno, opciones);
+  const rango = `Entre ${opciones.medidaMin} y ${opciones.medidaMax} cm.`;
+  const anchoMal = !medidaValida(diseno.ancho, opciones);
+  const altoMal = forma === "rect" && !medidaValida(diseno.alto, opciones);
 
   const medida = (
     id: string,
@@ -189,8 +188,8 @@ export function DesignPanel({ tarifas }: { tarifas: Cotizador }) {
         id={`${uid}-${id}`}
         type="number"
         inputMode="numeric"
-        min={tarifas.medidaMin}
-        max={tarifas.medidaMax}
+        min={opciones.medidaMin}
+        max={opciones.medidaMax}
         step={1}
         value={value}
         onChange={(e) => set(e.target.value)}
@@ -212,8 +211,8 @@ export function DesignPanel({ tarifas }: { tarifas: Cotizador }) {
           color={COLOR_PREVIA}
         />
         <p className="mt-4 text-center text-small text-muted">
-          {cot
-            ? `${tarifas.formas.find((f) => f.id === forma)?.nombre} · ${medidasTexto(diseno)} · ${COLOR_A_ELECCION}`
+          {valido
+            ? `${opciones.formas.find((f) => f.id === forma)?.nombre} · ${medidasTexto(diseno)} · ${COLOR_A_ELECCION}`
             : "Revisá las medidas para ver tu panel."}
         </p>
       </div>
@@ -224,7 +223,7 @@ export function DesignPanel({ tarifas }: { tarifas: Cotizador }) {
             Forma
           </span>
           <div className="flex flex-wrap gap-2">
-            {tarifas.formas.map((f) => (
+            {opciones.formas.map((f) => (
               <button
                 key={f.id}
                 type="button"
@@ -281,7 +280,7 @@ export function DesignPanel({ tarifas }: { tarifas: Cotizador }) {
               onChange={(e) => setEspesor(e.target.value)}
               className={controlClass}
             >
-              {tarifas.espesores.map((e) => (
+              {opciones.espesores.map((e) => (
                 <option key={e.nombre}>{e.nombre}</option>
               ))}
             </select>
@@ -315,33 +314,13 @@ export function DesignPanel({ tarifas }: { tarifas: Cotizador }) {
           definimos con vos según el espacio y las telas disponibles.
         </p>
 
-        <div className="rounded-card border border-line p-5" aria-live="polite">
-          <div className="text-xs font-medium tracking-[0.18em] text-muted uppercase">
-            Precio estimado
-          </div>
-          {cot ? (
-            <>
-              <div className="mt-2 text-[34px] font-light tracking-[-0.02em] tabular-nums">
-                {formatARS(cot.porPanel * qty)}
-              </div>
-              <p className="mt-1 text-small text-muted">
-                {qty > 1
-                  ? `${qty} paneles de ${formatARS(cot.porPanel)}. `
-                  : ""}
-                {ubicacion === "techo"
-                  ? cot.kitPendiente
-                    ? "El kit de suspensión para techo se suma aparte: te lo confirmamos. "
-                    : "Incluye el kit de suspensión; te recomendamos que lo instale un profesional. "
-                  : ""}
-                No incluye envío ni instalación. Te confirmamos el precio final
-                por WhatsApp.
-              </p>
-            </>
-          ) : (
-            <p className="mt-2 text-small text-muted">
-              Completá medidas válidas para ver el precio.
-            </p>
-          )}
+        <div className="rounded-card border border-line p-5">
+          <p className="text-small text-muted">
+            {ubicacion === "techo"
+              ? "Incluye el kit de suspensión; te recomendamos que lo instale un profesional. "
+              : ""}
+            Sumalo a tu consulta y te pasamos el presupuesto por WhatsApp.
+          </p>
           <div className="mt-5 flex items-center gap-2.5">
             <QtyControl
               value={qty}
@@ -349,9 +328,9 @@ export function DesignPanel({ tarifas }: { tarifas: Cotizador }) {
             />
             <button
               type="button"
-              disabled={!cot}
+              disabled={!valido}
               onClick={() => {
-                const item = designItem(diseno, tarifas, qty);
+                const item = designItem(diseno, opciones, qty);
                 if (item) cart.add(item);
               }}
               className={buttonClass({

@@ -545,31 +545,26 @@
     }
   ],
   "cotizador": {
-    "_nota": "Tarifas del cotizador «Diseñá tu panel». Copia de la pestaña «Tarifas cotizador» del Sheet: si cambian allá, actualizarlas acá. kitTecho: precio del kit de suspensión por panel (0 = incluido; null = «a confirmar»).",
+    "_nota": "Opciones de «Diseñá tu panel». No llevan precio: se cotiza por WhatsApp.",
     "espesores": [
       {
         "nombre": "50 mm",
-        "precioM2": 120000,
         "porDefecto": true
       },
       {
-        "nombre": "100 mm",
-        "precioM2": 160000
+        "nombre": "100 mm"
       }
     ],
     "formas": [
       {
         "id": "rect",
-        "nombre": "Rectangular",
-        "recargo": 0
+        "nombre": "Rectangular"
       },
       {
         "id": "hex",
-        "nombre": "Hexagonal",
-        "recargo": 15000
+        "nombre": "Hexagonal"
       }
     ],
-    "kitTecho": 0,
     "medidaMin": 40,
     "medidaMax": 300
   },

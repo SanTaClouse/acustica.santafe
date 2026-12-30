@@ -67,7 +67,7 @@ test("arma una consulta de producto y la envía a WhatsApp con el formato acorda
   await expect(consulta(page).getByText("2 × Panel absorbente")).toBeVisible();
 });
 
-test("diseña un panel a medida, ve el precio y lo suma a la consulta", async ({
+test("diseña un panel a medida sin precio a la vista y lo suma a la consulta", async ({
   page,
   isMobile,
 }) => {
@@ -75,7 +75,7 @@ test("diseña un panel a medida, ve el precio y lo suma a la consulta", async ({
   const seccion = page.locator("#a-medida");
   await seccion.getByRole("button", { name: "Hexagonal" }).click();
   await seccion.getByLabel("Ancho (cm)").fill("100");
-  await expect(seccion.getByText("$ 92.900")).toBeVisible();
+  await expect(seccion).not.toContainText(/\$|precio/i);
 
   await seccion.getByLabel("Ancho (cm)").fill("20");
   await expect(
@@ -86,7 +86,7 @@ test("diseña un panel a medida, ve el precio y lo suma a la consulta", async ({
   await seccion.getByRole("button", { name: "Agregar a mi consulta" }).click();
   await abrirConsulta(page, isMobile);
   expect(await waText(page)).toContain(
-    "• 1 × Panel a medida (Hexagonal · 100 cm de ancho · 50 mm · Color a elección · Pared · $ 92.900 c/u estimado)",
+    "• 1 × Panel a medida (Hexagonal · 100 cm de ancho · 50 mm · Color a elección · Pared)",
   );
 });
 
