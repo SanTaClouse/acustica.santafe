@@ -70,7 +70,7 @@
       "medidas": ["120 × 60 cm", "60 × 60 cm", "120 × 90 cm", "150 × 60 cm"],
       "espesores": ["50 mm", "100 mm", "100 mm, todo lana"],
       "tela": true,
-      "imagen": "/productos/panel-absorbente-real.jpg",
+      "imagen": "/productos/panel-absorbente-estudio.jpg",
       "tecnico": {
         "tipo": "porosa",
         "montaje": "pared",
@@ -106,7 +106,7 @@
       "medidas": ["Lado 30 cm · pack × 6", "Lado 50 cm · pack × 6"],
       "espesores": ["50 mm"],
       "tela": true,
-      "imagen": "/productos/panel-hexagonal-real.jpg",
+      "imagen": "/productos/panel-hexagonal-estudio.jpg",
       "tecnico": {
         "tipo": "porosa",
         "montaje": "pared",
@@ -147,7 +147,7 @@
     {
       "id": "panel-imagen",
       "nombre": "Panel con imagen",
-      "publicado": true,
+      "publicado": false,
       "fabricado": true,
       "categoria": "pared",
       "forma": "rect",
@@ -181,7 +181,7 @@
       "medidas": ["120 × 60 cm", "120 × 120 cm"],
       "espesores": ["100 mm", "100 mm, todo lana"],
       "tela": true,
-      "imagen": "/productos/nube-techo-real.jpg",
+      "imagen": "/productos/nube-techo-estudio.jpg",
       "tecnico": {
         "tipo": "porosa",
         "montaje": "libre",
@@ -237,7 +237,7 @@
       "medidas": ["200 × 50 cm", "200 × 60 cm"],
       "espesores": ["100 mm"],
       "tela": true,
-      "imagen": "/productos/trampa-graves-real.jpg",
+      "imagen": "/productos/trampa-graves-estudio.jpg",
       "tecnico": {
         "tipo": "porosa",
         "montaje": "esquina",
@@ -286,7 +286,7 @@
           }
         ]
       },
-      "imagen": "/productos/panel-movil-real.jpg"
+      "imagen": "/productos/panel-movil-estudio.jpg"
     },
     {
       "id": "separador-escritorio",
@@ -324,7 +324,7 @@
       "medidas": ["60 × 60 cm"],
       "espesores": [],
       "tela": false,
-      "imagen": "/productos/difusor-skyline-real.jpg",
+      "imagen": "/productos/difusor-skyline-estudio.jpg",
       "tecnico": {
         "tipo": "difusor",
         "modelo": "skyline",
@@ -345,7 +345,7 @@
       "medidas": ["94 × 53 cm", "A medida"],
       "espesores": [],
       "tela": false,
-      "imagen": "/productos/difusor-qrd-real.jpg",
+      "imagen": "/productos/difusor-qrd-estudio.jpg",
       "tecnico": {
         "tipo": "difusor",
         "modelo": "qrd",
@@ -407,7 +407,7 @@
           "nombre": "Trampa de graves de esquina",
           "medida": "200 × 50 cm",
           "armado": "100 mm rellenos de lana de roca de 50 kg/m³",
-          "foto": "/productos/trampa-graves-real.jpg"
+          "foto": "/productos/trampa-graves-estudio.jpg"
         }
       ]
     },
