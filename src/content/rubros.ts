@@ -324,7 +324,7 @@ export const RUBROS = {
       ],
       [
         "¿La espuma no hace lo mismo?",
-        "No. La espuma fina absorbe agudos, pero casi no controla medios ni graves: la sala queda opaca y los graves siguen retumbando. Nuestros paneles son de lana de roca de alta densidad con marco de madera, y trabajan en un rango de frecuencias más amplio.",
+        "No. La espuma fina absorbe agudos, pero casi no controla medios ni graves: la sala queda opaca y los graves siguen retumbando. Nuestros paneles trabajan en un rango de frecuencias más amplio y, donde hacen falta graves, se suman trampas de esquina.",
       ],
       ["¿Los paneles evitan que me escuche el vecino?", NO_AISLAN],
       [

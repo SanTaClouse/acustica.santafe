@@ -17,7 +17,7 @@ export function About() {
       <div className="grid items-center gap-12 lg:grid-cols-2 [&>*]:min-w-0">
         <Image
           src={foto}
-          alt="Fabricación de paneles acústicos con bastidor de pino y lana de roca"
+          alt="Fabricación de paneles acústicos"
           sizes="(min-width: 981px) 528px, 100vw"
           placeholder="blur"
           className="aspect-[3/2] w-full rounded-card object-cover"

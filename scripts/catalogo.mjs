@@ -158,7 +158,7 @@ ${pagina(
 )}
 ${par("Paneles de pared", grupo("pared").resumen, ["panel-absorbente", "panel-hexagonal"])}
 ${par("Techo y esquinas", grupo("techo-esquinas").resumen, ["nube-techo", "trampa-graves"])}
-${par("Móviles y listones", "Una pantalla que se mueve sin obra y un revestimiento de madera para la pared.", ["panel-movil", ["panel-listones", "Imagen de referencia"]])}
+${par("Móviles y listones", "Una pantalla que se mueve sin obra y un revestimiento símil madera para la pared.", ["panel-movil", ["panel-listones", "Imagen de referencia"]])}
 ${par("Difusores", grupo("difusores").resumen, ["difusor-skyline", "difusor-qrd"])}
 ${pagina(`<div class="foto" style="background-image:url(${foto("obra-sala.jpg")})"></div><div class="foto" style="background-image:url(${foto("obra-control.jpg")})"></div><p>Estudio de grabación tratado con piezas de fabricación propia.</p>${(n++, "")}`, "obra")}
 ${pagina(

@@ -18,8 +18,8 @@ export const PREGUNTAS: Pregunta[] = [
   ],
   ["¿Los paneles acústicos aíslan el sonido?", NO_AISLAN],
   [
-    "¿De qué están hechos?",
-    "Los paneles son de lana de roca de alta densidad, con marco de madera y una tela acústica tensada que deja pasar el sonido hasta el material que lo absorbe. Los difusores son de madera. Los fabricamos nosotros, en Santa Fe.",
+    "¿Qué cambia al poner paneles?",
+    "Baja el eco: la voz se entiende mejor y la música suena más clara. Cuánto cambia depende del espacio, de la cantidad y de dónde van. En cada panel vas a ver cuánto absorbe por frecuencia, en valores estimados.",
   ],
   [
     "¿Hacen medidas y colores a pedido?",
